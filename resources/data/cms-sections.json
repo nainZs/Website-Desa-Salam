@@ -1,0 +1,540 @@
+{
+  "pengaturan": {
+    "title": "Identitas & informasi website",
+    "defaults": {
+      "identity": {
+        "name": "Desa Salam",
+        "tagline": "Kec. Salam, Kab Magelang",
+        "logo": "logo-magelang.png",
+        "description": "Informasi dan layanan Desa Salam, Kecamatan Salam, Kabupaten Magelang."
+      },
+      "texts": {
+        "text_1": "Website resmi Pemerintah Desa Salam, Kecamatan Salam, Kabupaten Magelang, Jawa Tengah. Melayani dengan tulus untuk masyarakat.",
+        "text_2": "PRATINJAU LOKAL · DATA DARI CONTOH DESAIN",
+        "text_3": "Halaman",
+        "text_4": "Beranda",
+        "text_5": "Profil Desa",
+        "text_6": "UMKM",
+        "text_7": "Galeri",
+        "text_8": "Ulasan",
+        "text_9": "Layanan",
+        "text_10": "Informasi Layanan",
+        "text_11": "Magelang Smart Service",
+        "text_12": "Persyaratan",
+        "text_13": "Berita & Papan Informasi",
+        "text_14": "Jam Pelayanan",
+        "text_15": "Kontak dan jadwal mengikuti contoh desain; konfirmasikan kepada pengelola sebelum digunakan.",
+        "text_16": "© 2026 Pemerintah Desa Salam",
+        "text_17": "Kecamatan Salam · Kabupaten Magelang · Jawa Tengah",
+        "text_18": "Langsung ke konten",
+        "text_19": "Potensi",
+        "text_20": "Berita",
+        "text_21": "Lambang Kabupaten Magelang"
+      },
+      "images": {
+        "image_2": "logo-magelang.png",
+        "image_3": "logo-magelang.png"
+      }
+    }
+  },
+  "beranda": {
+    "title": "Beranda",
+    "defaults": {
+      "stats": [
+        {
+          "value": "7.150",
+          "unit": "Jiwa",
+          "label": "Jumlah Penduduk",
+          "icon": "vector.svg"
+        },
+        {
+          "value": "892",
+          "unit": "Ha",
+          "label": "Luas Wilayah",
+          "icon": "vector-1.svg"
+        },
+        {
+          "value": "1.488",
+          "unit": "KK",
+          "label": "Kepala Keluarga",
+          "icon": "vector-2.svg"
+        },
+        {
+          "value": "23",
+          "unit": "Dusun",
+          "label": "Jumlah Dusun",
+          "icon": "vector-3.svg"
+        }
+      ],
+      "texts": {
+        "text_1": "●   KECAMATAN SALAM  ●  KABUPATEN MAGELANG",
+        "text_2": "Selamat Datang",
+        "text_3": "di",
+        "text_4": "Desa Salam",
+        "text_5": "Mengenal, menjelajahi, dan tumbuh bersama Desa Salam — sebuah desa asri di kaki Gunung Merbabu dengan potensi alam, budaya, dan ekonomi lokal yang kaya.",
+        "text_6": "Jelajahi Desa",
+        "text_7": "Profil Desa",
+        "text_8": "Pemandangan Sawah Desa Salam",
+        "text_9": "UMKM",
+        "text_10": "Produk Lokal Unggulan",
+        "text_11": "Layanan",
+        "text_12": "Magelang Smart Service",
+        "text_13": "Berita",
+        "text_14": "Papan Informasi",
+        "text_15": "Galeri",
+        "text_16": "Foto Dokumentasi",
+        "text_17": "Tentang Desa",
+        "text_18": "Desa Salam, Desa",
+        "text_19": "dengan Sejuta Cerita",
+        "text_20": "Potensi Desa",
+        "text_21": "Kekayaan dan Potensi",
+        "text_22": "Selengkapnya",
+        "text_23": "Berita & Papan Informasi",
+        "text_24": "Informasi dan Kabar",
+        "text_25": "Produk Lokal",
+        "text_26": "Produk Unggulan",
+        "text_27": "Warga Salam",
+        "text_28": "Kehidupan, Kegiatan dan Keindahan",
+        "text_29": "Pemandangan sawah dalam desain Desa Salam"
+      },
+      "images": {
+        "image_1": "gunung.webp",
+        "image_2": "sawah-hero.webp"
+      },
+      "pageTitle": "Beranda"
+    }
+  },
+  "profil": {
+    "title": "Profil Desa",
+    "defaults": {
+      "village": {
+        "description": "Desa Salam merupakan salah satu desa yang berada di Kecamatan Salam, Kabupaten Magelang, Jawa Tengah. Dengan kehidupan masyarakat yang dinamis, Desa Salam memiliki berbagai potensi dan aktivitas yang menjadi bagian dari kehidupan sehari-hari. Mulai dari kegiatan masyarakat, pendidikan, hingga berbagai usaha lokal yang terus berkembang, semuanya menjadi bagian dari cerita yang ada di Desa Salam.",
+        "story": "Berlandaskan semangat kebersamaan dan gotong royong, masyarakat Desa Salam terus berupaya mengembangkan potensi yang dimiliki untuk menciptakan lingkungan desa yang lebih maju dan berdaya. Setiap kegiatan, karya, dan potensi yang tumbuh di dalamnya menjadi cerita yang memperkuat identitas Desa Salam sebagai tempat untuk hidup, berkarya, dan berkembang bersama.",
+        "vision": "Terwujudnya Desa Salam yang mandiri, sejahtera, berbudaya, dan berdaya saing melalui pelayanan yang transparan.",
+        "mission": "1. Meningkatkan kualitas pelayanan masyarakat.\n2. Mengembangkan pertanian dan ekonomi lokal.\n3. Memperkuat gotong royong dan tata kelola transparan."
+      },
+      "texts": {
+        "text_1": "DESA SALAM · KECAMATAN SALAM",
+        "text_2": "Mengenal Desa Salam",
+        "text_3": "Desa Salam, Kecamatan Salam, Kabupaten Magelang, Jawa Tengah.",
+        "text_4": "Beranda / Profil Desa",
+        "text_5": "Tentang Desa",
+        "text_6": "Desa dengan Sejuta Cerita",
+        "text_7": "ARAH PEMBANGUNAN",
+        "text_8": "Visi Desa Salam",
+        "text_9": "Misi Desa",
+        "text_10": "Profil Desa Desa Salam"
+      },
+      "images": {
+        "image_1": "sawah-hero.webp"
+      },
+      "pageTitle": "Profil Desa"
+    }
+  },
+  "potensi": {
+    "title": "Potensi Desa",
+    "defaults": {
+      "potentials": [
+        {
+          "title": "Pertanian",
+          "subtitle": "Pertanian Produktif Desa Salam",
+          "category": "Pertanian",
+          "image": "pertanian.webp",
+          "text": "Lahan pertanian menjadi bagian penting dari kehidupan masyarakat Desa Salam. Berbagai hasil pertanian menjadi sumber penghidupan sekaligus mendukung perekonomian masyarakat setempat."
+        },
+        {
+          "title": "Peternakan",
+          "subtitle": "Peternakan Berbasis Masyarakat",
+          "category": "Peternakan",
+          "image": "peternakan.webp",
+          "text": "Peternakan menjadi salah satu kegiatan ekonomi masyarakat Desa Salam. Pengembangan ternak turut mendukung sumber pendapatan dan pemanfaatan potensi lokal desa."
+        },
+        {
+          "title": "Perikanan",
+          "subtitle": "Budidaya Perikanan Lokal",
+          "category": "Perikanan",
+          "image": "perikanan.webp",
+          "text": "Potensi perikanan menjadi bagian dari kegiatan ekonomi masyarakat di beberapa wilayah Desa Salam. Budidaya ikan dapat dikembangkan sebagai sumber pangan sekaligus peluang usaha masyarakat."
+        }
+      ],
+      "texts": {
+        "text_1": "DESA SALAM · KECAMATAN SALAM",
+        "text_2": "Kekayaan dan Potensi Desa Salam",
+        "text_3": "Pertanian, peternakan, dan perikanan menjadi bagian dari kehidupan ekonomi masyarakat.",
+        "text_4": "Beranda / Potensi Desa",
+        "text_5": "Potensi Desa",
+        "text_6": "Tumbuh dari kekuatan lokal",
+        "text_7": "Potensi Desa Desa Salam",
+        "text_8": "Selengkapnya"
+      },
+      "images": {
+        "image_1": "pertanian.webp"
+      },
+      "pageTitle": "Potensi Desa"
+    }
+  },
+  "berita": {
+    "title": "Berita & Papan Informasi",
+    "defaults": {
+      "news": [
+        {
+          "slug": "musyawarah-pembangunan",
+          "title": "Musyawarah Desa Bahas Rencana Pembangunan Jalan Dusun Kalitengah",
+          "category": "Pemerintahan",
+          "date": "8 September 2026",
+          "image": "pertanian.webp",
+          "text": "Pemerintah Desa Salam menggelar musyawarah bersama seluruh kepala dusun dan tokoh masyarakat untuk membahas rencana pembangunan jalan penghubung antar-dusun sepanjang 1,8 kilometer.",
+          "body": "Musyawarah menjadi ruang untuk menyampaikan aspirasi, menentukan prioritas, dan merencanakan pembangunan desa secara bersama. Artikel ini menampilkan naskah contoh dari desain Figma dan perlu diverifikasi sebelum publikasi resmi."
+        },
+        {
+          "slug": "musyawarah-warga",
+          "title": "Musyawarah Desa Ungkap Prioritas Pembangunan 2026",
+          "category": "Pemerintahan",
+          "date": "18 September 2026",
+          "image": "musyawarah.webp",
+          "text": "Warga dan perangkat desa membahas prioritas pembangunan melalui musyawarah bersama.",
+          "body": "Pertemuan menghadirkan perangkat desa dan perwakilan masyarakat. Isi ini merupakan contoh materi dari desain untuk pengujian antarmuka."
+        },
+        {
+          "slug": "irigasi-desa",
+          "title": "Saluran Irigasi Baru, Harapan Baru bagi Petani Salam",
+          "category": "Infrastruktur",
+          "date": "17 September 2026",
+          "image": "irigasi.webp",
+          "text": "Kegiatan bersama warga untuk menjaga kelancaran pengairan lahan pertanian.",
+          "body": "Pengelolaan irigasi menjadi bagian penting dari kegiatan pertanian desa. Materi ini adalah contoh desain."
+        },
+        {
+          "slug": "posyandu",
+          "title": "Posyandu Desa Salam Mendampingi Balita dan Lansia",
+          "category": "Kesehatan",
+          "date": "16 September 2026",
+          "image": "posyandu.webp",
+          "text": "Pelayanan kesehatan warga berlangsung bersama kader dan petugas desa.",
+          "body": "Kegiatan pelayanan memberi ruang bagi warga untuk mendapatkan informasi kesehatan. Tanggal, jadwal, dan isi perlu diverifikasi pengelola."
+        },
+        {
+          "slug": "umkm-lokal",
+          "title": "Pelaku UMKM Desa Salam Mengembangkan Produk Lokal",
+          "category": "UMKM",
+          "date": "15 September 2026",
+          "image": "umkm.webp",
+          "text": "Karya dan usaha lokal menjadi bagian dari pertumbuhan ekonomi masyarakat.",
+          "body": "Materi contoh dari desain Figma untuk menampilkan potensi usaha lokal."
+        },
+        {
+          "slug": "kkn-sampah",
+          "title": "Mahasiswa KKN Melakukan Sosialisasi Terkait Sampah 2026",
+          "category": "UMKM",
+          "date": "18 September 2026",
+          "image": "kkn.webp",
+          "text": "Mahasiswa KKN mengajak masyarakat mengolah sampah menjadi karya bernilai dan memperkenalkan pemasaran melalui marketplace.",
+          "body": "Mahasiswa KKN membuat dan mengajarkan ibu-ibu PKK membuat dompet dari sampah plastik dan menjual kembali ke marketplace. Naskah ini berasal dari contoh desain dan belum merupakan publikasi terverifikasi."
+        }
+      ],
+      "texts": {
+        "text_1": "DESA SALAM · KECAMATAN SALAM",
+        "text_2": "Berita & Papan Informasi",
+        "text_3": "Informasi terbaru seputar kegiatan dan pembangunan Desa Salam.",
+        "text_4": "Beranda / Berita",
+        "text_5": "BERITA UTAMA · 18 SEPTEMBER 2026",
+        "text_6": "Baca selengkapnya",
+        "text_7": "Berita Terkini",
+        "text_8": "Berita Terbaru Desa Salam",
+        "text_9": "Dokumentasi KKN dari desain",
+        "text_10": "← Kembali ke berita",
+        "text_11": "Konten contoh dari desain Figma. Belum merupakan publikasi resmi yang diverifikasi.",
+        "text_12": "Temukan kabar desa, pengumuman, dan jadwal kegiatan warga di satu tempat.",
+        "text_13": "BERITA UTAMA",
+        "text_14": "Kabar Terbaru",
+        "text_15": "Cari berita atau pengumuman…",
+        "text_16": "Kategori",
+        "text_17": "Semua kategori",
+        "text_22": "Tidak ada berita yang cocok.",
+        "text_23": "Lihat tampilan berita lainnya",
+        "text_24": "Berita Desa Salam",
+        "text_25": "Selengkapnya"
+      },
+      "images": {
+        "image_2": "berita-hero.webp"
+      },
+      "pageTitle": "Berita Desa"
+    }
+  },
+  "galeri": {
+    "title": "Galeri",
+    "defaults": {
+      "gallery": [
+        {
+          "id": "0",
+          "image": "pertanian.webp",
+          "category": "Alam Desa",
+          "caption": "Bentang sawah Desa Salam"
+        },
+        {
+          "id": "1",
+          "image": "budaya.webp",
+          "category": "Budaya",
+          "caption": "Warisan budaya desa"
+        },
+        {
+          "id": "2",
+          "image": "beras.webp",
+          "category": "Alam Desa",
+          "caption": "Hasil pertanian lokal"
+        },
+        {
+          "id": "3",
+          "image": "peternakan.webp",
+          "category": "Kegiatan Warga",
+          "caption": "Peternakan warga"
+        },
+        {
+          "id": "4",
+          "image": "desa-udara.webp",
+          "category": "Alam Desa",
+          "caption": "Lanskap desa dari udara"
+        },
+        {
+          "id": "5",
+          "image": "kelapa.webp",
+          "category": "UMKM",
+          "caption": "Kelapa muda Desa Salam"
+        },
+        {
+          "id": "6",
+          "image": "keripik.webp",
+          "category": "UMKM",
+          "caption": "Produk unggulan warga"
+        },
+        {
+          "id": "7",
+          "image": "kelapa.webp",
+          "category": "UMKM",
+          "caption": "Hasil usaha masyarakat"
+        }
+      ],
+      "texts": {
+        "text_1": "DESA SALAM · KECAMATAN SALAM",
+        "text_2": "Galeri Desa",
+        "text_3": "Momen kebersamaan, suasana desa, dan dokumentasi kegiatan warga Desa Salam.",
+        "text_4": "Beranda / Galeri",
+        "text_5": "Foto dan Dokumentasi",
+        "text_6": "Wajah Desa Salam",
+        "text_7": "Dokumentasi kegiatan warga, budaya, pelayanan, dan keindahan alam desa.",
+        "text_8": "Semua",
+        "text_14": "Belum ada foto dalam kategori ini."
+      },
+      "pageTitle": "Galeri Desa"
+    }
+  },
+  "umkm": {
+    "title": "UMKM & produk",
+    "defaults": {
+      "products": [
+        {
+          "id": "keripik-1",
+          "title": "Keripik Singkong Bu Sriati",
+          "category": "Makan & Cemilan",
+          "image": "keripik.webp",
+          "text": "Keripik singkong homemade dengan bumbu rempah tradisional Jawa, tersedia dalam rasa original, pedas, dan keju. Tahan tanpa pengawet.",
+          "owner": "Bu Sriati"
+        },
+        {
+          "id": "keripik-2",
+          "title": "Keripik Singkong Bu Sriati",
+          "category": "Makan & Cemilan",
+          "image": "keripik.webp",
+          "text": "Keripik singkong homemade dengan bumbu rempah tradisional Jawa, tersedia dalam rasa original, pedas, dan keju. Tahan tanpa pengawet.",
+          "owner": "Bu Sriati"
+        },
+        {
+          "id": "keripik-3",
+          "title": "Keripik Singkong Bu Sriati",
+          "category": "Makan & Cemilan",
+          "image": "keripik.webp",
+          "text": "Keripik singkong homemade dengan bumbu rempah tradisional Jawa, tersedia dalam rasa original, pedas, dan keju. Tahan tanpa pengawet.",
+          "owner": "Bu Sriati"
+        },
+        {
+          "id": "keripik-4",
+          "title": "Keripik Singkong Bu Sriati",
+          "category": "Makan & Cemilan",
+          "image": "keripik.webp",
+          "text": "Keripik singkong homemade dengan bumbu rempah tradisional Jawa, tersedia dalam rasa original, pedas, dan keju. Tahan tanpa pengawet.",
+          "owner": "Bu Sriati"
+        },
+        {
+          "id": "kelapa-1",
+          "title": "Kelapa Muda",
+          "category": "Produk Desa",
+          "image": "kelapa.webp",
+          "text": "Kelapa muda yang ditanam dengan sepenuh hati dari Desa Salam.",
+          "owner": "Pelaku usaha Desa Salam"
+        },
+        {
+          "id": "kelapa-2",
+          "title": "Kelapa Muda",
+          "category": "Produk Desa",
+          "image": "kelapa.webp",
+          "text": "Kelapa muda yang ditanam dengan sepenuh hati dari Desa Salam.",
+          "owner": "Pelaku usaha Desa Salam"
+        },
+        {
+          "id": "kelapa-3",
+          "title": "Kelapa Muda",
+          "category": "Produk Desa",
+          "image": "kelapa.webp",
+          "text": "Kelapa muda yang ditanam dengan sepenuh hati dari Desa Salam.",
+          "owner": "Pelaku usaha Desa Salam"
+        },
+        {
+          "id": "kelapa-4",
+          "title": "Kelapa Muda",
+          "category": "Produk Desa",
+          "image": "kelapa.webp",
+          "text": "Kelapa muda yang ditanam dengan sepenuh hati dari Desa Salam.",
+          "owner": "Pelaku usaha Desa Salam"
+        }
+      ],
+      "texts": {
+        "text_1": "DESA SALAM · KECAMATAN SALAM",
+        "text_2": "UMKM Desa Salam",
+        "text_3": "Belanja produk lokal, kenali para pelaku usaha dan temukan kekayaan ekonomi warga desa.",
+        "text_4": "Beranda / UMKM",
+        "text_5": "Produk Lokal Unggulan",
+        "text_6": "Dibuat dekat, bermakna lebih",
+        "text_7": "Temukan produk unggulan dan karya masyarakat, dari tangan warga hingga rumah Anda.",
+        "text_8": "Cari produk desa…",
+        "text_9": "Kategori",
+        "text_10": "Semua kategori",
+        "text_12": "Produk tidak ditemukan. Coba kata kunci lain.",
+        "text_13": "Selengkapnya"
+      },
+      "pageTitle": "UMKM Desa"
+    }
+  },
+  "layanan": {
+    "title": "Layanan & Jam Kantor",
+    "defaults": {
+      "services": [
+        {
+          "id": "pengantar",
+          "title": "Surat Pengantar",
+          "text": "Pengantar administrasi kependudukan dan keperluan umum.",
+          "requirements": [
+            "Fotokopi KTP",
+            "Fotokopi Kartu Keluarga",
+            "Surat pengantar RT/RW sesuai kebutuhan layanan"
+          ]
+        },
+        {
+          "id": "domisili",
+          "title": "Keterangan Domisili",
+          "text": "Informasi syarat dan proses surat keterangan domisili.",
+          "requirements": [
+            "Fotokopi KTP dan Kartu Keluarga",
+            "Pengantar RT/RW",
+            "Konfirmasi kelengkapan kepada petugas desa"
+          ]
+        },
+        {
+          "id": "usaha",
+          "title": "Keterangan Usaha",
+          "text": "Dokumen pendukung untuk usaha warga Desa Salam.",
+          "requirements": [
+            "Fotokopi KTP dan Kartu Keluarga",
+            "Data lokasi dan jenis usaha",
+            "Surat pengantar RT/RW"
+          ]
+        },
+        {
+          "id": "penduduk",
+          "title": "Administrasi Kependudukan",
+          "text": "Panduan perubahan data dan dokumen kependudukan.",
+          "requirements": [
+            "Kartu Keluarga",
+            "Identitas pemohon",
+            "Dokumen pendukung sesuai perubahan data"
+          ]
+        }
+      ],
+      "schedule": {
+        "monday_days": "Senin – Kamis",
+        "monday_hours": "08.00 – 14.00 WIB",
+        "friday_days": "Jumat",
+        "friday_hours": "08.00 – 11.00 WIB"
+      },
+      "texts": {
+        "text_1": "DESA SALAM · KECAMATAN SALAM",
+        "text_2": "Layanan Desa",
+        "text_3": "Urus kebutuhan administrasi desa dengan lebih mudah, cepat, dan teratur.",
+        "text_4": "Beranda / Layanan",
+        "text_5": "Jadwal Pelayanan",
+        "text_6": "Waktu pelayanan kantor desa",
+        "text_7": "Rencanakan kunjungan Anda agar pelayanan berjalan nyaman dan tertib.",
+        "text_8": "Hari pelayanan",
+        "text_9": "Senin – Jumat",
+        "text_10": "Jam pelayanan",
+        "text_11": "Jam istirahat",
+        "text_12": "12.00 – 13.00 WIB",
+        "text_13": "Lokasi pelayanan",
+        "text_14": "Kantor Desa Salam",
+        "text_15": "",
+        "text_16": "",
+        "text_17": "",
+        "text_18": "",
+        "text_19": "",
+        "text_20": "",
+        "text_21": "",
+        "text_22": "",
+        "text_23": "",
+        "text_24": "Informasi Administrasi",
+        "text_25": "Temukan layanan yang Anda butuhkan",
+        "text_26": "Layanan Desa Salam",
+        "text_27": "",
+        "text_28": "",
+        "text_29": "",
+        "text_30": "",
+        "text_31": "",
+        "text_32": "",
+        "text_33": "Kecamatan Salam, Kabupaten Magelang",
+        "text_34": "Jawa Tengah 56484",
+        "text_35": "",
+        "text_36": "",
+        "text_37": "",
+        "text_38": "",
+        "text_39": "",
+        "text_40": "",
+        "text_41": "",
+        "text_42": "",
+        "text_43": "",
+        "text_44": "",
+        "text_45": "",
+        "text_46": "",
+        "text_47": "",
+        "text_48": "",
+        "text_49": "",
+        "text_50": "",
+        "text_51": "",
+        "text_52": "",
+        "text_53": "",
+        "text_54": "",
+        "text_55": "",
+        "text_56": "",
+        "text_57": "",
+        "text_58": "",
+        "text_59": "",
+        "text_60": "",
+        "text_61": "",
+        "text_62": "Persyaratan",
+        "text_63": "Periksa persyaratan terbaru di Magelang Smart Service atau hubungi kantor desa sebelum mengurus dokumen."
+      },
+      "images": {
+        "image_1": "layanan-hero.webp",
+        "image_2": "logo-magelang.png"
+      },
+      "pageTitle": "Layanan Desa"
+    }
+  }
+}
