@@ -1,0 +1,28 @@
+/* Token soft UI: krem hangat, teal tua, bayangan lembut. Dipakai halaman publik dan panel admin. */
+:root {
+  --base: #ece4d7;
+  --band: #e5dbca;
+  --raised: #f5efe5;
+  --inset: #e4dacb;
+  --edge: #d8ccba;
+  --field-edge: #8f8370;
+  --teal: #0b4d52;
+  --teal-deep: #083b3f;
+  --teal-soft: #d3dfda;
+  --ink: #1e2c2d;
+  --ink-soft: #575247;
+  --star: #b9802f;
+  --danger: #a32a24;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --lift-1: 0 1px 2px #7a664526, 0 0 0 1px #fffaf080;
+  --lift-2: -3px -3px 8px #fffaf0b3, 4px 5px 12px #7a66453d;
+  --lift-3: -5px -5px 14px #fffaf0cc, 8px 10px 24px #7a664547;
+  --lift-5: 0 24px 70px #3d301b66;
+  --sunk: inset 2px 2px 5px #7a664540, inset -2px -2px 4px #fffaf0cc;
+  --glow: 0 0 0 3px #0b4d5238;
+}

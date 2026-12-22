@@ -1,0 +1,104 @@
+@import './soft-tokens.css';
+
+.admin-body, .cms-login {
+  --green: var(--ink);
+  --gold: var(--star);
+  --mint: var(--teal);
+  --muted: var(--ink-soft);
+  --body: 'Inter', Arial, sans-serif;
+  --heading: 'Inter', Arial, sans-serif;
+  background: var(--base);
+  color: var(--ink);
+}
+:is(.admin-body, .cms-login) :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.admin-body p, .admin-body small, .cms-body .cms-card span, .cms-fields > label small, .admin-breadcrumb, .admin-footer, .cms-login-card > p { color: var(--ink-soft); }
+.admin-footer { font-size: 12px; }
+
+/* Menu samping */
+.admin-sidebar { background: var(--raised); color: var(--ink); box-shadow: 6px 0 22px #7a664533; }
+.admin-brand > strong { color: var(--teal); }
+.admin-brand > span, .nav-label, .sidebar-account span { color: var(--ink-soft); }
+.nav-label { font-size: 12px; text-transform: none; }
+.admin-sidebar nav { gap: 3px; }
+.admin-sidebar nav > a { color: var(--ink); min-height: 42px; border-radius: var(--radius-sm); }
+.admin-sidebar nav > a .icon { color: var(--teal); }
+.admin-sidebar nav > a:hover { background: var(--base); color: var(--ink); }
+.admin-sidebar nav > a[aria-current=page], .admin-sidebar nav > a[aria-current=page]:hover { background: var(--teal); color: #fff; box-shadow: 2px 4px 10px #0b4d5240; }
+.admin-sidebar nav > a[aria-current=page] .icon { color: #fff; }
+.sidebar-account { background: var(--base); box-shadow: var(--sunk); border-radius: var(--radius-md); }
+.sidebar-account strong { color: var(--ink); }
+.cms-logout { padding: 10px 0 4px; }
+.cms-logout button { background: var(--raised); color: var(--teal); border-color: var(--edge); border-radius: 999px; font-weight: 600; min-height: 42px; box-shadow: var(--lift-2); }
+.cms-logout button:active { box-shadow: var(--sunk); }
+
+/* Permukaan */
+.cms-body :is(.admin-panel, .cms-panel, .admin-stat, .cms-save) { background: var(--raised); border: 1px solid #fffaf0; border-radius: var(--radius-lg); box-shadow: var(--lift-3); }
+.cms-body .cms-panel[open] summary, .cms-body td, .cms-table th, .cms-table td { border-color: var(--edge); }
+.cms-body .cms-item { background: #f0e8dc; border-color: var(--edge); }
+.cms-body .admin-stat strong { font-size: 30px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.cms-body .admin-stat span { color: var(--ink); font-weight: 600; }
+.cms-body .admin-stat small { color: var(--ink-soft); }
+.admin-body th { background: var(--base); color: var(--ink); text-transform: none; font-size: 12px; letter-spacing: 0; }
+.admin-body td { color: var(--ink-soft); font-size: 13px; }
+.admin-body td strong { color: var(--ink); }
+.admin-body td small { color: var(--ink-soft); font-size: 12px; }
+.panel-heading > a { color: var(--teal); font-size: 13px; }
+.activity-timeline > li { border-color: var(--edge); min-height: 0; padding-bottom: 24px; font-size: 13px; }
+.activity-timeline > li::before { background: var(--teal); }
+.activity-timeline small { font-size: 12px; }
+
+/* Tombol */
+.admin-body .button, .cms-login .button { border-radius: 999px; padding: 10px 18px; min-height: 42px; }
+.admin-body .button-primary, .cms-login .button-primary { background: var(--teal); color: #fff; box-shadow: 3px 5px 12px #0b4d5247, inset 0 1px #ffffff2e; }
+.admin-body .button-primary:hover, .cms-login .button-primary:hover { background: #0e5e64; }
+.admin-body .button-outline, .admin-body .quick-admin-actions .button, .admin-public-link { background: var(--raised); color: var(--teal); border-color: var(--edge); box-shadow: var(--lift-2); }
+.admin-public-link { border-radius: 999px; }
+.admin-body .button:active:not(:disabled), .cms-login .button:active { transform: none; box-shadow: inset 2px 3px 8px #00000059; }
+.admin-body .button-outline:active:not(:disabled) { box-shadow: var(--sunk); }
+.admin-body .button-danger, .cms-body .cms-remove { background: var(--raised); color: var(--danger); border: 1px solid #c98a82; border-radius: 999px; padding: 9px 16px; }
+
+/* Kolom isian */
+.cms-body input:not([type=hidden], [type=checkbox], [type=radio]), .cms-body textarea, .cms-body select, .cms-login input:not([type=hidden]) { background-color: #f0e8dc; color: var(--ink); border: 1px solid var(--field-edge); border-radius: var(--radius-sm); box-shadow: var(--sunk); }
+.cms-body input:not([type=checkbox], [type=radio]):focus, .cms-body textarea:focus, .cms-body select:focus, .cms-login input:focus { outline: 0; border-color: var(--teal); box-shadow: var(--sunk), var(--glow); }
+.cms-body input:is([type=checkbox], [type=radio]) { accent-color: var(--teal); }
+.cms-body .admin-global-search { background: #f0e8dc; border-color: var(--field-edge); box-shadow: var(--sunk); min-height: 42px; color: var(--ink-soft); }
+.cms-body .admin-global-search input[type=search], .cms-body .admin-global-search input[type=search]:focus { background: transparent; border: 0; box-shadow: none; font-size: 14px; }
+.cms-body .admin-global-search:focus-within { outline: 0; border-color: var(--teal); box-shadow: var(--sunk), var(--glow); }
+.cms-image-preview { background: var(--inset); border-color: var(--edge); }
+
+/* Status dan pesan */
+.admin-body .badge-green { background: var(--teal); color: #fff; font-size: 12px; font-weight: 600; border-radius: var(--radius-sm); }
+.admin-body .cms-initial, .admin-body .review-avatar { background: var(--base); color: var(--teal); box-shadow: var(--sunk); }
+.cms-kicker { color: var(--teal); letter-spacing: 0; font-size: 12px; font-weight: 600; }
+.cms-success { background: var(--teal); color: #fff; border-radius: var(--radius-md); }
+.cms-errors { background: #f8e3dc; color: var(--danger); border: 1px solid var(--danger); }
+.cms-rating-summary strong span { color: var(--star); }
+.cms-rating-summary > span { color: var(--ink-soft); }
+.cms-review-queue, .cms-review-queue:hover { background: var(--base); color: var(--ink); box-shadow: var(--sunk); }
+.moderation-tabs a { background: var(--raised); color: var(--teal); border-color: var(--edge); box-shadow: var(--lift-2); }
+.moderation-tabs span { background: var(--teal-soft); color: var(--teal-deep); }
+.moderation-tabs a[aria-current] { background: var(--teal); color: #fff; }
+.admin-body .review-card { background: transparent; box-shadow: none; }
+.admin-body .review-stars .icon { fill: var(--inset); stroke: #a99c86; }
+.admin-body .review-stars .filled .icon { fill: var(--star); stroke: #8b5d1d; }
+.menu-search-results { background: var(--raised); border-color: #fffaf0; border-radius: var(--radius-md); box-shadow: var(--lift-5); }
+.menu-search-results a { border-color: var(--edge); font-size: 14px; }
+.menu-search-results a:hover { background: var(--base); }
+.admin-dialog { background: var(--raised); color: var(--ink); border-color: #fffaf0; border-radius: var(--radius-xl); }
+.admin-body .toast { background: var(--teal); }
+.admin-menu { background: var(--raised) !important; color: var(--teal); border-color: var(--edge) !important; box-shadow: var(--lift-2); }
+
+/* Halaman masuk */
+.cms-login { background: var(--base); font-family: var(--body); }
+.cms-login-card img { border-radius: 50%; }
+.cms-login-card { background: var(--raised); border: 1px solid #fffaf0; border-radius: var(--radius-xl); box-shadow: var(--lift-3); }
+.cms-login-card h1 { font: 700 27px/1.25 var(--body); letter-spacing: -.025em; }
+.cms-login-card > a:last-child { color: var(--teal); font-weight: 600; }
+
+@media (max-width: 767px) {
+  .admin-body p, .admin-body .button, .admin-body small { font-size: 13px; }
+  .admin-breadcrumb, .admin-public-link { font-size: 12px; }
+  .cms-body input:not([type=checkbox], [type=radio]), .cms-body textarea, .cms-body select, .cms-login input { font-size: 16px; }
+}
+
+.admin-sidebar { scrollbar-width: thin; scrollbar-color: #b9ab94 transparent; }

@@ -13,12 +13,21 @@
                 <a class="mss-guide" href="#panduan">Cara menggunakan @include('desa-salam.components.icon', ['icon'=>'down'])</a>
             </div>
         </div>
-        <div class="mss-visual">
-            <img src="{{ \App\Support\SiteContent::image(data_get($cms, 'layanan.images.image_1')) }}" width="600" height="385" alt="Pelayanan di kantor Desa Salam">
-            <a class="mss-qr" href="{{ config('services.magelang.play_store') }}" target="_blank" rel="noopener noreferrer">
-                <img src="{{ asset('assets/desa-salam/mss-google-play.svg') }}" width="147" height="147" alt="Kode QR unduh MSS di Google Play">
-                <span><strong>Pindai dengan<br>kamera ponsel</strong>Google Play · Android</span>
+        <div class="mss-app">
+            <a class="mss-phones" href="{{ config('services.magelang.play_store') }}" target="_blank" rel="noopener noreferrer" aria-label="Buka Magelang Smart Service di Google Play">
+                <img class="mss-phone mss-phone-back" src="{{ asset('assets/desa-salam/images/mss-masuk.webp') }}" width="720" height="1280" alt="">
+                <img class="mss-phone mss-phone-front" src="{{ asset('assets/desa-salam/images/mss-beranda.webp') }}" width="720" height="1280" alt="Tampilan halaman utama aplikasi Magelang Smart Service">
             </a>
+            <div class="mss-app-info">
+                <div class="mss-identity">
+                    <img src="{{ asset('assets/desa-salam/images/mss-ikon.webp') }}" width="512" height="512" alt="Ikon aplikasi Magelang Smart Service">
+                    <div><strong>Magelang Smart Service (MSS)</strong><span>Diskominfo Kabupaten Magelang</span></div>
+                </div>
+                <a class="mss-scan" href="{{ config('services.magelang.play_store') }}" target="_blank" rel="noopener noreferrer">
+                    <img src="{{ asset('assets/desa-salam/mss-google-play.svg') }}" width="147" height="147" alt="Kode QR unduh MSS di Google Play">
+                    <span><strong>Pindai dengan kamera ponsel</strong>Google Play · Android</span>
+                </a>
+            </div>
         </div>
     </div>
 </section>
