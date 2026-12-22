@@ -43,7 +43,7 @@
     ];
     $hints = [
         'phone' => 'Contoh: (0293) 123456. Kosongkan jika belum ada.',
-        'whatsapp' => 'Contoh: 081234567890. Tombol WhatsApp baru tampil setelah nomor diisi.',
+        'whatsapp' => 'Contoh: 081234567890. Kosongkan jika belum ada.',
         'email' => 'Kosongkan jika belum ada.',
         'maps' => 'Buka lokasi di Google Maps, pilih Bagikan, lalu salin tautannya.',
     ];

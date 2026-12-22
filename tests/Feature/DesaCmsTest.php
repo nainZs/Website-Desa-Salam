@@ -319,6 +319,8 @@ class DesaCmsTest extends TestCase
         $this->put('/admin/konten/umkm', ['revision' => 1, 'data' => $products])->assertSessionHasNoErrors();
         $html = $this->get('/umkm')->assertSee('https://wa.me/6281200000000?text=Halo', false)->getContent();
         $this->assertSame(1, substr_count($html, 'https://wa.me/'));
+        // Produk tanpa nomor tetap menampilkan tombol, tetapi tidak menautkan ke nomor mana pun.
+        $this->assertSame(count($old['products']) - 1, substr_count($html, 'data-no-whatsapp='));
 
         $data = SiteContent::editableData('pengaturan', $settings->fresh()->data);
         foreach (['phone' => 'abc', 'whatsapp' => '123', 'email' => 'salah', 'maps' => 'javascript:alert(1)'] as $key => $value) {

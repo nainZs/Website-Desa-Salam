@@ -128,3 +128,13 @@ if (reviewForm) {
     window.addEventListener('pageshow', updateReview);
     updateReview();
 }
+
+// Pesan singkat saat nomor WhatsApp penjual belum diisi.
+const toast = document.querySelector('.toast');
+let toastTimer;
+document.querySelectorAll('[data-no-whatsapp]').forEach(button => button.addEventListener('click', () => {
+    toast.hidden = false;
+    toast.textContent = `Nomor WhatsApp ${button.dataset.noWhatsapp} belum tersedia.`;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 4000);
+}));

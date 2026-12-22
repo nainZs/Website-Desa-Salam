@@ -18,6 +18,12 @@
                 @include('desa-salam.components.icon', ['icon' => 'chat'])
                 Pesan lewat WhatsApp
             </a>
+        @else
+            {{-- Nomor belum diisi di Admin > UMKM: tombol tetap tampil dan memberi tahu pengunjung --}}
+            <button type="button" class="button product-whatsapp" data-no-whatsapp="{{ $item['owner'] }}" aria-label="Pesan {{ $item['title'] }} lewat WhatsApp">
+                @include('desa-salam.components.icon', ['icon' => 'chat'])
+                Pesan lewat WhatsApp
+            </button>
         @endif
     </div>
 </article>
