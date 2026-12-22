@@ -55,7 +55,7 @@ document.querySelectorAll('[data-filter-scope]').forEach(scope => {
 });
 const dialog=document.querySelector('#detail-dialog');const body=document.querySelector('#dialog-body');let opener;
 function title(text){const el=document.createElement('h2');el.id='dialog-title';el.textContent=text;return el;}function para(text,cls=''){const el=document.createElement('p');el.textContent=text;if(cls)el.className=cls;return el;}function open(button){opener=button;dialog?.classList.remove('gallery-dialog');dialog?.showModal();document.documentElement.classList.add('dialog-open');}
-document.querySelectorAll('[data-info-title]').forEach(button=>button.addEventListener('click',()=>{body.replaceChildren(title(button.dataset.infoTitle),para(button.dataset.infoText),para('Informasi ini mengikuti contoh desain yang diunggah. Kontak, ketersediaan produk, dan rincian resmi perlu diverifikasi oleh pengelola.','design-note'));open(button);}));
+document.querySelectorAll('[data-info-title]').forEach(button=>button.addEventListener('click',()=>{body.replaceChildren(title(button.dataset.infoTitle),para(button.dataset.infoText));open(button);}));
 // Gallery navigation is limited to photographs visible in the selected category.
 let galleryItems = [], galleryIndex = 0;
 function showGalleryImage(index) {
