@@ -47,4 +47,13 @@ Route::name('desa-salam.')->group(function (): void {
 
         return view('desa-salam.pages.artikel', array_merge($data, ['article' => $article, 'active' => 'berita', 'title' => $article['title'], 'headerClass' => '', 'bodyClass' => '']));
     })->name('artikel');
+
+    Route::get('/sitemap.xml', static function () use ($pages) {
+        $urls = array_map(static fn ($page) => route('desa-salam.'.$page), [...array_keys($pages), 'ulasan']);
+        foreach (SiteContent::publicData()['news'] as $article) {
+            $urls[] = route('desa-salam.artikel', $article['slug']);
+        }
+
+        return response()->view('desa-salam.sitemap', ['urls' => $urls])->header('Content-Type', 'application/xml');
+    })->name('sitemap');
 });

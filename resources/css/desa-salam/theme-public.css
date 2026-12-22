@@ -281,3 +281,9 @@
 .public-body .product-whatsapp:hover { background: var(--teal-deep); }
 .public-body .product-whatsapp .icon { width: 18px; height: 18px; color: inherit; }
 @media (max-width: 480px) { .public-body .mss-office .contact-links { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Halaman tidak ditemukan ---------- */
+.public-body .not-found { padding-block: clamp(56px, 9vw, 120px); text-align: center; }
+.public-body .not-found p { max-width: 52ch; margin-inline: auto; }
+.not-found-code { display: inline-block; margin-bottom: 26px; padding: 14px 34px; border-radius: var(--radius-lg); background: var(--raised); box-shadow: var(--lift-3); color: var(--teal); font: 700 clamp(44px, 7vw, 72px)/1.1 var(--body); letter-spacing: -.03em; }
+.not-found-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }

@@ -1,58 +1,78 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Website Desa Salam
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website Desa Salam, Kecamatan Salam, Kabupaten Magelang. Berisi informasi desa untuk warga dan panel admin untuk mengelola isinya.
 
-## About Laravel
+![Pemandangan sawah](public/assets/desa-salam/images/sawah-hero.webp)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Isi website
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Beranda dan Profil:** gambaran desa, statistik, visi, dan misi
+- **Potensi:** pertanian, peternakan, dan perikanan
+- **Layanan:** panduan Magelang Smart Service, persyaratan surat, jam kantor, dan kontak desa
+- **Berita dan Papan Informasi:** berita, pengumuman, dan kegiatan
+- **UMKM:** produk warga dengan tombol pesan lewat WhatsApp
+- **Galeri dan Ulasan:** foto desa dan ulasan warga yang ditinjau admin sebelum tampil
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Semua isi di atas dikelola lewat panel admin di `/admin`.
 
-## Learning Laravel
+## Teknologi
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Laravel 13, Blade, Vite, dan SQLite.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Menjalankan di komputer
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Yang dibutuhkan:
 
-## Agentic Development
+- PHP 8.3 atau lebih baru dengan ekstensi `pdo_sqlite`, `sqlite3`, `gd`, `fileinfo`, dan `mbstring`
+- Composer
+- Node.js dan npm
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Pasang untuk pertama kali:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/nainZs/Website-Desa-Salam.git
+cd Website-Desa-Salam
+composer run setup
+php artisan desa:install
+php artisan storage:link
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Buat akun admin. Kata sandi diketik saat diminta, minimal 12 karakter berisi huruf dan angka:
 
-## Contributing
+```bash
+php artisan desa:admin email@contoh.com
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Jalankan website, lalu buka `http://127.0.0.1:8000`:
 
-## Code of Conduct
+```bash
+php artisan serve
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Setelah mengubah CSS atau JavaScript, jalankan `npm run build`.
 
-## Security Vulnerabilities
+## Menjalankan tes
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+php artisan test
+```
 
-## License
+## Susunan folder
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Folder | Isi |
+| --- | --- |
+| `resources/views/desa-salam/pages` | Halaman publik |
+| `resources/views/desa-salam/components` | Bagian yang dipakai berulang, seperti header, footer, dan kartu |
+| `resources/views/desa-salam/cms` | Panel admin |
+| `resources/css/desa-salam` | Gaya tampilan; warna dan bayangan ada di `soft-tokens.css` |
+| `resources/data/cms-sections.json` | Isi bawaan untuk pemasangan baru |
+| `app/Support/SiteContent.php` | Pengelolaan dan pemeriksaan isi website |
+
+## Memasang di hosting
+
+1. Arahkan domain ke folder `public`.
+2. Atur `.env`: `APP_ENV=production`, `APP_DEBUG=false`, dan `APP_URL` sesuai domain dengan `https://`.
+3. Jalankan perintah pemasangan di atas, lalu buat akun admin dengan kata sandi yang kuat.
+4. Cadangkan database dan folder `storage/app/public` secara rutin. Keduanya tidak tersimpan di GitHub.
+
+Mesin pencari baru diizinkan setelah `APP_ENV=production`. Peta situs tersedia di `/sitemap.xml` dan bisa didaftarkan ke Google Search Console.

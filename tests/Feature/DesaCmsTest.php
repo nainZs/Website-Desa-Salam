@@ -333,4 +333,16 @@ class DesaCmsTest extends TestCase
                 ->assertSee('mailto:desa@example.test', false)->assertSee('https://maps.app.goo.gl/contoh', false);
         }
     }
+
+    public function test_search_engines_are_only_allowed_in_production(): void
+    {
+        $this->get('/')->assertSee('noindex,nofollow', false)->assertDontSee('rel="canonical"', false);
+        $this->get('/sitemap.xml')->assertOk()->assertHeader('Content-Type', 'application/xml')
+            ->assertSee(route('desa-salam.umkm'))->assertSee(route('desa-salam.artikel', 'musyawarah-pembangunan'))
+            ->assertDontSee('/admin');
+        $this->app->detectEnvironment(fn () => 'production');
+        $this->get('/')->assertDontSee('noindex', false)->assertSee('rel="canonical"', false);
+        $this->get('/tidak-ada')->assertNotFound()->assertSee('Halaman tidak ditemukan')->assertSee('noindex,nofollow', false);
+        $this->get('/admin/login')->assertSee('noindex,nofollow', false);
+    }
 }
