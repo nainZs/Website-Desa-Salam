@@ -93,6 +93,19 @@ class SiteContent
         return $links;
     }
 
+    /** Baris perangkat desa yang masih kosong dibuang; baris yang terisi wajib punya nama. */
+    private static function filledOfficials(array $officials, array $blank): array
+    {
+        $officials = array_filter($officials, fn (array $item) => array_map('trim', $item) !== $blank);
+        foreach ($officials as $item) {
+            if (trim($item['name']) === '') {
+                throw ValidationException::withMessages(['data' => 'Nama perangkat desa tidak boleh kosong.']);
+            }
+        }
+
+        return array_values($officials);
+    }
+
     /** Kolom kontak boleh kosong, tetapi bila diisi formatnya harus benar. */
     private static function validateContacts(array $data): void
     {
@@ -151,7 +164,7 @@ class SiteContent
         $groups = [
             'pengaturan' => ['identity', 'contact', 'texts' => ['text_1', 'text_17']],
             'beranda' => ['stats', 'images', 'texts' => ['text_5', 'text_8']],
-            'profil' => ['village', 'images'],
+            'profil' => ['village', 'officials', 'images'],
             'potensi' => ['potentials', 'images'],
             'berita' => ['news', 'images'],
             'galeri' => ['gallery'],
@@ -293,6 +306,9 @@ class SiteContent
         };
         $out = $walk($default, $input, '');
         self::validateContacts($out);
+        if (isset($out['officials'])) {
+            $out['officials'] = self::filledOfficials($out['officials'], $default['officials'][0]);
+        }
         foreach (['news', 'potentials', 'products', 'gallery', 'services'] as $list) {
             if (isset($out[$list])) {
                 $seen = [];

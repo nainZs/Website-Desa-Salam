@@ -26,6 +26,7 @@
         'slug' => 'Alamat artikel (slug)',
         'id' => 'Kode unik',
         'owner' => 'Pemilik usaha',
+        'position' => 'Jabatan',
         'phone' => 'Telepon kantor desa',
         'whatsapp' => 'Nomor WhatsApp',
         'email' => 'Email desa',
@@ -42,6 +43,7 @@
         'friday_hours' => 'Jam pelayanan singkat',
     ];
     $hints = [
+        'position' => 'Contoh: Kepala Desa, Sekretaris Desa, Kepala Dusun.',
         'phone' => 'Contoh: (0293) 123456. Kosongkan jika belum ada.',
         'whatsapp' => 'Contoh: 081234567890. Kosongkan jika belum ada.',
         'email' => 'Kosongkan jika belum ada.',
@@ -59,7 +61,7 @@
         $fixedStats = $keypath === 'stats';
         $simple = ! is_array($template[0]);
         $token = '__NEW_'.substr(md5($path), 0, 8).'__';
-        $noun = $keypath === 'news' ? 'Publikasi' : ($lastKey === 'requirements' ? 'Persyaratan' : 'Item');
+        $noun = ['news' => 'Publikasi', 'officials' => 'Perangkat', 'requirements' => 'Persyaratan'][$lastKey] ?? 'Item';
         $itemClass = 'cms-item'.($simple ? ' cms-item-simple' : '');
     @endphp
 
@@ -71,7 +73,7 @@
         <div data-items>
             @foreach(is_array($value) ? $value : [] as $i => $item)
                 @php
-                    $heading = is_array($item) ? ($item['title'] ?? $item['caption'] ?? null) : null;
+                    $heading = is_array($item) ? ($item['title'] ?? $item['caption'] ?? $item['name'] ?? null) : null;
                     $legend = $fixedStats
                         ? (\App\Support\SiteContent::definitions()['beranda']['defaults']['stats'][$i]['label'] ?? 'Statistik')
                         : $noun.' '.((int) $i + 1).(is_string($heading) && $heading !== '' ? ' · '.$heading : '');
@@ -113,7 +115,7 @@
 
         <input type="hidden" data-empty-list name="{{ $path }}" value="__EMPTY_LIST__" @disabled(is_array($value) && count($value) > 0)>
         @unless($fixedStats)
-            <button type="button" class="button button-outline" data-add>+ {{ $keypath === 'news' ? 'Buat berita' : ($lastKey === 'requirements' ? 'Tambah persyaratan' : 'Tambah item') }}</button>
+            <button type="button" class="button button-outline" data-add>+ {{ $keypath === 'news' ? 'Buat berita' : 'Tambah '.mb_strtolower($noun) }}</button>
         @endunless
     </div>
 @elseif(is_array($template))

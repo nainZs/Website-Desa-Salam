@@ -347,4 +347,27 @@ class DesaCmsTest extends TestCase
         $this->get('/tidak-ada')->assertNotFound()->assertSee('Halaman tidak ditemukan')->assertSee('noindex,nofollow', false);
         $this->get('/admin/login')->assertSee('noindex,nofollow', false);
     }
+
+    public function test_village_officials_appear_only_after_they_are_filled(): void
+    {
+        $this->loginAs($this->account());
+        $row = Content::where('section', 'profil')->first();
+        // Konten lama belum memiliki daftar perangkat desa.
+        $row->update(['data' => array_diff_key($row->data, ['officials' => true])]);
+        $this->get('/profil')->assertOk()->assertDontSee('id="perangkat-desa"', false);
+        $this->get('/admin/konten/profil')->assertOk()->assertSee('name="data[officials][0][name]"', false);
+
+        $data = SiteContent::editableData('profil', $row->fresh()->data);
+        $blank = ['name' => '', 'position' => '', 'image' => 'foto-perangkat.svg'];
+        $data['officials'] = [['position' => 'Kepala Desa'] + $blank];
+        $this->put('/admin/konten/profil', ['revision' => 1, 'data' => $data])->assertSessionHasErrors();
+        $data['officials'] = [['name' => 'Contoh Nama', 'position' => 'Kepala Desa'] + $blank, $blank, ['name' => '<b>Nama Kedua</b>'] + $blank];
+        $this->put('/admin/konten/profil', ['revision' => 1, 'data' => $data])->assertSessionHasNoErrors();
+        $this->assertCount(2, $row->fresh()->data['officials']);
+        $this->get('/profil')->assertSee('id="perangkat-desa"', false)
+            ->assertSeeInOrder(['Contoh Nama', 'Kepala Desa', '<b>Nama Kedua</b>'])->assertDontSee('<b>Nama Kedua</b>', false);
+        $data['officials'] = '__EMPTY_LIST__';
+        $this->put('/admin/konten/profil', ['revision' => 2, 'data' => $data])->assertSessionHasNoErrors();
+        $this->get('/profil')->assertOk()->assertDontSee('id="perangkat-desa"', false);
+    }
 }

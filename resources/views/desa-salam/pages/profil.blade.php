@@ -61,4 +61,30 @@
     </div>
 </section>
 
+{{-- Perangkat desa, tampil setelah diisi di Admin > Profil Desa --}}
+@php($filledOfficials = array_filter($officials ?? [], fn ($person) => trim($person['name']) !== ''))
+@if($filledOfficials)
+    <section class="section" id="perangkat-desa">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <span class="section-pill">Pemerintah Desa</span>
+                    <h2>Perangkat {{ data_get($cms, 'pengaturan.identity.name') }}</h2>
+                </div>
+            </div>
+            <ul class="officials-grid">
+                @foreach($filledOfficials as $person)
+                    <li class="official-card">
+                        <img src="{{ \App\Support\SiteContent::image($person['image']) }}" width="400" height="500" alt="" loading="lazy">
+                        <h3>{{ $person['name'] }}</h3>
+                        @if(trim($person['position']) !== '')
+                            <p>{{ $person['position'] }}</p>
+                        @endif
+                    </li>
+                @endforeach
+            </ul>
+        </div>
+    </section>
+@endif
+
 @endsection

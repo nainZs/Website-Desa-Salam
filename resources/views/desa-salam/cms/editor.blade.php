@@ -8,6 +8,7 @@
         'identity' => 'Identitas website',
         'contact' => 'Kontak desa',
         'village' => 'Informasi, visi & misi desa',
+        'officials' => 'Perangkat desa',
         'stats' => 'Statistik ringkas',
         'news' => 'Berita dan pengumuman',
         'potentials' => 'Daftar potensi desa',
