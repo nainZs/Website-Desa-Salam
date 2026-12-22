@@ -10,6 +10,7 @@
                 </span>
             </a>
             <p>{{ data_get($cms, 'pengaturan.texts.text_1') }}</p>
+            @include('desa-salam.components.contact-links')
             @env('local')
                 <small class="prototype-label">PRATINJAU LOKAL</small>
             @endenv

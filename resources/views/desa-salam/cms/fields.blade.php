@@ -26,6 +26,10 @@
         'slug' => 'Alamat artikel (slug)',
         'id' => 'Kode unik',
         'owner' => 'Pemilik usaha',
+        'phone' => 'Telepon kantor desa',
+        'whatsapp' => 'Nomor WhatsApp',
+        'email' => 'Email desa',
+        'maps' => 'Tautan Google Maps',
         'day' => 'Tanggal (angka)',
         'month' => 'Bulan (singkatan)',
         'location' => 'Lokasi',
@@ -36,6 +40,12 @@
         'monday_hours' => 'Jam pelayanan utama',
         'friday_days' => 'Hari pelayanan singkat',
         'friday_hours' => 'Jam pelayanan singkat',
+    ];
+    $hints = [
+        'phone' => 'Contoh: (0293) 123456. Kosongkan jika belum ada.',
+        'whatsapp' => 'Contoh: 081234567890. Tombol WhatsApp baru tampil setelah nomor diisi.',
+        'email' => 'Kosongkan jika belum ada.',
+        'maps' => 'Buka lokasi di Google Maps, pilih Bagikan, lalu salin tautannya.',
     ];
     $lastKey = last(explode('.', $keypath));
     $isImage = preg_match('/(^|\.)(image|icon|logo)$|^images\./', $keypath);
@@ -150,7 +160,11 @@
                 maxlength="20000"
                 @if($section === 'berita' && str_ends_with($keypath, '.category')) list="news-categories" @endif
                 @required($section === 'berita' && str_ends_with($keypath, '.title'))
+                @isset($hints[$lastKey]) aria-describedby="{{ $fieldId }}-petunjuk" @endisset
             >
+            @isset($hints[$lastKey])
+                <small id="{{ $fieldId }}-petunjuk">{{ $hints[$lastKey] }}</small>
+            @endisset
         @endif
     </div>
 @endif

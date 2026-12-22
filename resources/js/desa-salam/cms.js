@@ -28,7 +28,7 @@ function updateEmpty(list){const empty=list.querySelector(':scope > [data-empty-
 document.addEventListener('click',event=>{
  const add=event.target.closest('[data-add]');
  if(add){const list=add.closest('[data-list]');const template=list.querySelector(':scope > template');const wrapper=document.createElement('div');const index='n'+Date.now()+Math.random().toString(16).slice(2);wrapper.innerHTML=template.innerHTML.split(list.dataset.token).join(index);const item=wrapper.firstElementChild;
- item.querySelectorAll('[id]').forEach(el=>{const old=el.id;el.id='field-'+uniqueId();item.querySelectorAll('label').forEach(label=>{if(label.htmlFor===old)label.htmlFor=el.id;});});
+ item.querySelectorAll('[id]').forEach(el=>{const old=el.id;el.id='field-'+uniqueId();item.querySelectorAll('label').forEach(label=>{if(label.htmlFor===old)label.htmlFor=el.id;});item.querySelectorAll('[aria-describedby="'+old+'"]').forEach(field=>field.setAttribute('aria-describedby',el.id));});
  item.querySelectorAll('[data-image-select]').forEach(select=>uploadedImages.forEach(data=>{if(![...select.options].some(o=>o.value===data.path)){const option=document.createElement('option');option.value=data.path;option.textContent=data.name;option.dataset.url=data.url;select.append(option);}}));
  item.querySelectorAll('input[data-auto-id]').forEach(input=>input.value='item-'+uniqueId());
  const items = list.querySelector(':scope > [data-items]');

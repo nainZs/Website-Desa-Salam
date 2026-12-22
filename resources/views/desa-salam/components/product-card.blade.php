@@ -1,3 +1,7 @@
+@php($whatsapp = \App\Support\SiteContent::whatsappUrl(
+    $item['whatsapp'] ?? '',
+    'Halo, saya melihat '.$item['title'].' di website Desa Salam. Apakah masih tersedia?',
+))
 <article class="product-card" data-search-item data-category="{{ $item['category'] }}" data-search="{{ $item['title'] }}">
     <img src="{{ \App\Support\SiteContent::image($item['image']) }}" width="360" height="210" alt="{{ $item['title'] }}" loading="lazy">
     <div class="card-content">
@@ -9,5 +13,11 @@
             {{ data_get($cms, 'umkm.texts.text_13') }}
             @include('desa-salam.components.icon', ['icon' => 'arrow'])
         </button>
+        @if($whatsapp)
+            <a class="button product-whatsapp" href="{{ $whatsapp }}" target="_blank" rel="noopener noreferrer" aria-label="Pesan {{ $item['title'] }} lewat WhatsApp">
+                @include('desa-salam.components.icon', ['icon' => 'chat'])
+                Pesan lewat WhatsApp
+            </a>
+        @endif
     </div>
 </article>

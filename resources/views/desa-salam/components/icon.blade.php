@@ -72,6 +72,15 @@
         @case('close')
             <path d="m6 6 12 12M6 18 18 6"/>
             @break
+        @case('call')
+            <path d="M21 16.5v3a2 2 0 0 1-2.2 2A18 18 0 0 1 2.5 5.2A2 2 0 0 1 4.5 3h3a1.5 1.5 0 0 1 1.5 1.3l.6 3a1.5 1.5 0 0 1-.5 1.5L7.8 10a14 14 0 0 0 6.2 6.2l1.2-1.3a1.5 1.5 0 0 1 1.5-.5l3 .6a1.5 1.5 0 0 1 1.3 1.5Z"/>
+            @break
+        @case('mail')
+            <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>
+            @break
+        @case('pin')
+            <path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/>
+            @break
         @case('plus')
             <path d="M12 4v16M4 12h16"/>
             @break

@@ -8,6 +8,12 @@
         "logo": "logo-magelang.png",
         "description": "Informasi dan layanan Desa Salam, Kecamatan Salam, Kabupaten Magelang."
       },
+      "contact": {
+        "phone": "",
+        "whatsapp": "",
+        "email": "",
+        "maps": ""
+      },
       "texts": {
         "text_1": "Website resmi Pemerintah Desa Salam, Kecamatan Salam, Kabupaten Magelang, Jawa Tengah. Melayani dengan tulus untuk masyarakat.",
         "text_2": "PRATINJAU LOKAL · DATA DARI CONTOH DESAIN",
@@ -338,7 +344,8 @@
           "category": "Makan & Cemilan",
           "image": "keripik.webp",
           "text": "Keripik singkong homemade dengan bumbu rempah tradisional Jawa, tersedia dalam rasa original, pedas, dan keju. Tahan tanpa pengawet.",
-          "owner": "Bu Sriati"
+          "owner": "Bu Sriati",
+          "whatsapp": ""
         },
         {
           "id": "keripik-2",
@@ -346,7 +353,8 @@
           "category": "Makan & Cemilan",
           "image": "keripik.webp",
           "text": "Keripik singkong homemade dengan bumbu rempah tradisional Jawa, tersedia dalam rasa original, pedas, dan keju. Tahan tanpa pengawet.",
-          "owner": "Bu Sriati"
+          "owner": "Bu Sriati",
+          "whatsapp": ""
         },
         {
           "id": "keripik-3",
@@ -354,7 +362,8 @@
           "category": "Makan & Cemilan",
           "image": "keripik.webp",
           "text": "Keripik singkong homemade dengan bumbu rempah tradisional Jawa, tersedia dalam rasa original, pedas, dan keju. Tahan tanpa pengawet.",
-          "owner": "Bu Sriati"
+          "owner": "Bu Sriati",
+          "whatsapp": ""
         },
         {
           "id": "keripik-4",
@@ -362,7 +371,8 @@
           "category": "Makan & Cemilan",
           "image": "keripik.webp",
           "text": "Keripik singkong homemade dengan bumbu rempah tradisional Jawa, tersedia dalam rasa original, pedas, dan keju. Tahan tanpa pengawet.",
-          "owner": "Bu Sriati"
+          "owner": "Bu Sriati",
+          "whatsapp": ""
         },
         {
           "id": "kelapa-1",
@@ -370,7 +380,8 @@
           "category": "Produk Desa",
           "image": "kelapa.webp",
           "text": "Kelapa muda yang ditanam dengan sepenuh hati dari Desa Salam.",
-          "owner": "Pelaku usaha Desa Salam"
+          "owner": "Pelaku usaha Desa Salam",
+          "whatsapp": ""
         },
         {
           "id": "kelapa-2",
@@ -378,7 +389,8 @@
           "category": "Produk Desa",
           "image": "kelapa.webp",
           "text": "Kelapa muda yang ditanam dengan sepenuh hati dari Desa Salam.",
-          "owner": "Pelaku usaha Desa Salam"
+          "owner": "Pelaku usaha Desa Salam",
+          "whatsapp": ""
         },
         {
           "id": "kelapa-3",
@@ -386,7 +398,8 @@
           "category": "Produk Desa",
           "image": "kelapa.webp",
           "text": "Kelapa muda yang ditanam dengan sepenuh hati dari Desa Salam.",
-          "owner": "Pelaku usaha Desa Salam"
+          "owner": "Pelaku usaha Desa Salam",
+          "whatsapp": ""
         },
         {
           "id": "kelapa-4",
@@ -394,7 +407,8 @@
           "category": "Produk Desa",
           "image": "kelapa.webp",
           "text": "Kelapa muda yang ditanam dengan sepenuh hati dari Desa Salam.",
-          "owner": "Pelaku usaha Desa Salam"
+          "owner": "Pelaku usaha Desa Salam",
+          "whatsapp": ""
         }
       ],
       "texts": {

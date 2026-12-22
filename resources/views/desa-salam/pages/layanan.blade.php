@@ -53,6 +53,7 @@
         <span class="section-pill">Jam pelayanan</span>
         <h2>{{ data_get($cms, 'layanan.texts.text_14') }}</h2>
         <p>{{ data_get($cms, 'layanan.texts.text_33') }}<br>{{ data_get($cms, 'layanan.texts.text_34') }}</p>
+        @include('desa-salam.components.contact-links')
     </div>
     <dl>
         @foreach(['monday','friday'] as $day)

@@ -267,3 +267,17 @@
   .mss-identity { grid-template-columns: 64px 1fr; align-items: center; }
   .mss-identity img { width: 64px; height: 64px; border-radius: 15px; }
 }
+
+/* ---------- Kontak desa dan tombol WhatsApp ---------- */
+.contact-links { display: grid; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
+.public-body .contact-links a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin: 0; color: var(--teal); font: 600 14px/1.4 var(--body); text-decoration: none; overflow-wrap: anywhere; }
+.public-body .contact-links a:hover > span { text-decoration: underline; text-underline-offset: 3px; }
+.public-body .contact-links .icon { flex: none; width: 20px; height: 20px; }
+.public-body .contact-links small { display: block; color: var(--ink-soft); font: 400 12px/1.4 var(--body); }
+.public-body .site-footer .contact-links a { color: #dbe7e5; }
+.public-body .site-footer .contact-links small { color: #bfd2d0; }
+.public-body .mss-office .contact-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.public-body .product-whatsapp { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; margin-top: 10px; padding: 10px 14px; border: 0; border-radius: 999px; background: var(--teal); color: #fff; font: 600 14px var(--body); box-shadow: var(--lift-1); }
+.public-body .product-whatsapp:hover { background: var(--teal-deep); }
+.public-body .product-whatsapp .icon { width: 18px; height: 18px; color: inherit; }
+@media (max-width: 480px) { .public-body .mss-office .contact-links { grid-template-columns: minmax(0, 1fr); } }

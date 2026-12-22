@@ -6,6 +6,7 @@
         'texts' => 'Informasi yang dapat diperbarui',
         'images' => 'Gambar halaman',
         'identity' => 'Identitas website',
+        'contact' => 'Kontak desa',
         'village' => 'Informasi, visi & misi desa',
         'stats' => 'Statistik ringkas',
         'news' => 'Berita dan pengumuman',

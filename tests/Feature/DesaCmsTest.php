@@ -293,4 +293,44 @@ class DesaCmsTest extends TestCase
         $data['stats'][0]['value'] = 'bukan angka';
         $this->put('/admin/konten/beranda', ['revision' => 1, 'data' => $data])->assertSessionHasErrors();
     }
+
+    public function test_contacts_and_product_whatsapp_are_optional_validated_and_linked(): void
+    {
+        $this->loginAs($this->account());
+        // Produk lama yang tersimpan sebelum kolom WhatsApp ada tetap dapat dibuka dan disimpan.
+        $umkm = Content::where('section', 'umkm')->first();
+        $old = $umkm->data;
+        foreach ($old['products'] as &$product) {
+            unset($product['whatsapp']);
+        }
+        unset($product);
+        $umkm->update(['data' => $old]);
+        $settings = Content::where('section', 'pengaturan')->first();
+        $settings->update(['data' => array_diff_key($settings->data, ['contact' => true])]);
+        foreach (['/', '/umkm', '/layanan'] as $url) {
+            $this->get($url)->assertOk()->assertDontSee('https://wa.me/', false)->assertDontSee('contact-links', false);
+        }
+        $this->get('/admin/konten/umkm')->assertOk()->assertSee('name="data[products][0][whatsapp]"', false);
+
+        $products = SiteContent::editableData('umkm', $old);
+        $products['products'][0]['whatsapp'] = 'bukan nomor';
+        $this->put('/admin/konten/umkm', ['revision' => 1, 'data' => $products])->assertSessionHasErrors();
+        $products['products'][0]['whatsapp'] = '0812-0000-0000';
+        $this->put('/admin/konten/umkm', ['revision' => 1, 'data' => $products])->assertSessionHasNoErrors();
+        $html = $this->get('/umkm')->assertSee('https://wa.me/6281200000000?text=Halo', false)->getContent();
+        $this->assertSame(1, substr_count($html, 'https://wa.me/'));
+
+        $data = SiteContent::editableData('pengaturan', $settings->fresh()->data);
+        foreach (['phone' => 'abc', 'whatsapp' => '123', 'email' => 'salah', 'maps' => 'javascript:alert(1)'] as $key => $value) {
+            $bad = $data;
+            $bad['contact'][$key] = $value;
+            $this->put('/admin/konten/pengaturan', ['revision' => 1, 'data' => $bad])->assertSessionHasErrors();
+        }
+        $data['contact'] = ['phone' => '(0293) 000000', 'whatsapp' => '+62 812 0000 0000', 'email' => 'desa@example.test', 'maps' => 'https://maps.app.goo.gl/contoh'];
+        $this->put('/admin/konten/pengaturan', ['revision' => 1, 'data' => $data])->assertSessionHasNoErrors();
+        foreach (['/', '/layanan'] as $url) {
+            $this->get($url)->assertSee('tel:0293000000', false)->assertSee('https://wa.me/6281200000000', false)
+                ->assertSee('mailto:desa@example.test', false)->assertSee('https://maps.app.goo.gl/contoh', false);
+        }
+    }
 }

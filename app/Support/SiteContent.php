@@ -47,13 +47,86 @@ class SiteContent
         return str_starts_with($path, 'cms/') ? asset('storage/'.$path) : asset('assets/desa-salam/images/'.rawurlencode($path));
     }
 
+    /** Mengubah nomor seperti 0812-3456-7890 menjadi 6281234567890. Null bila bukan nomor yang valid. */
+    public static function whatsappNumber(?string $input): ?string
+    {
+        $input = trim($input ?? '');
+        if (! preg_match('/^\+?[\d\s().-]+$/D', $input)) {
+            return null;
+        }
+        $digits = preg_replace('/\D/', '', $input);
+        $digits = preg_replace('/^(?:0|(?=8))/', '62', $digits);
+
+        return preg_match('/^[1-9]\d{9,14}$/D', $digits) ? $digits : null;
+    }
+
+    public static function whatsappUrl(?string $input, string $message = ''): ?string
+    {
+        $number = self::whatsappNumber($input);
+
+        return $number ? 'https://wa.me/'.$number.($message === '' ? '' : '?text='.rawurlencode($message)) : null;
+    }
+
+    private static function isMapsUrl(string $url): bool
+    {
+        return (bool) preg_match('~^https://(?:maps\.app\.goo\.gl/|goo\.gl/maps/|maps\.google\.(?:com|co\.id)/|(?:www\.)?google\.(?:com|co\.id)/maps)\S*$~Di', $url);
+    }
+
+    /** Kontak desa yang sudah diisi, siap ditampilkan sebagai tautan. */
+    public static function contactLinks(array $cms): array
+    {
+        $contact = array_map(fn ($value) => trim((string) $value), $cms['pengaturan']['contact'] ?? []);
+        $links = [];
+        if (($contact['phone'] ?? '') !== '') {
+            $links[] = ['icon' => 'call', 'label' => 'Telepon', 'text' => $contact['phone'], 'url' => 'tel:'.preg_replace('/[^\d+]/', '', $contact['phone']), 'external' => false];
+        }
+        if ($url = self::whatsappUrl($contact['whatsapp'] ?? '')) {
+            $links[] = ['icon' => 'chat', 'label' => 'WhatsApp', 'text' => $contact['whatsapp'], 'url' => $url, 'external' => true];
+        }
+        if (($contact['email'] ?? '') !== '') {
+            $links[] = ['icon' => 'mail', 'label' => 'Email', 'text' => $contact['email'], 'url' => 'mailto:'.$contact['email'], 'external' => false];
+        }
+        if (self::isMapsUrl($contact['maps'] ?? '')) {
+            $links[] = ['icon' => 'pin', 'label' => 'Lokasi', 'text' => 'Buka di Google Maps', 'url' => $contact['maps'], 'external' => true];
+        }
+
+        return $links;
+    }
+
+    /** Kolom kontak boleh kosong, tetapi bila diisi formatnya harus benar. */
+    private static function validateContacts(array $data): void
+    {
+        $contact = array_map('trim', $data['contact'] ?? []);
+        $errors = [];
+        if (($contact['phone'] ?? '') !== '' && ! preg_match('/^(?=(?:\D*\d){6,15}\D*$)\+?[\d\s().-]+$/D', $contact['phone'])) {
+            $errors[] = 'Nomor telepon desa tidak valid. Contoh: (0293) 123456.';
+        }
+        if (($contact['whatsapp'] ?? '') !== '' && ! self::whatsappNumber($contact['whatsapp'])) {
+            $errors[] = 'Nomor WhatsApp desa tidak valid. Contoh: 081234567890.';
+        }
+        if (($contact['email'] ?? '') !== '' && ! filter_var($contact['email'], FILTER_VALIDATE_EMAIL)) {
+            $errors[] = 'Alamat email desa tidak valid.';
+        }
+        if (($contact['maps'] ?? '') !== '' && ! self::isMapsUrl($contact['maps'])) {
+            $errors[] = 'Tautan peta harus disalin dari tombol Bagikan di Google Maps.';
+        }
+        foreach ($data['products'] ?? [] as $product) {
+            if (trim($product['whatsapp']) !== '' && ! self::whatsappNumber($product['whatsapp'])) {
+                $errors[] = 'Nomor WhatsApp pada produk "'.$product['title'].'" tidak valid. Contoh: 081234567890.';
+            }
+        }
+        if ($errors) {
+            throw ValidationException::withMessages(['data' => $errors]);
+        }
+    }
+
     public static function publicData(): array
     {
         $cms = self::all();
         $data = ['cms' => $cms];
         foreach ($cms as $section) {
             foreach ($section as $key => $value) {
-                if (! in_array($key, ['texts', 'images', 'identity', 'schedule'])) {
+                if (! in_array($key, ['texts', 'images', 'identity', 'contact', 'schedule'])) {
                     $data[$key] = $value;
                 }
             }
@@ -76,7 +149,7 @@ class SiteContent
     {
         $full = self::definitions()[$section]['defaults'];
         $groups = [
-            'pengaturan' => ['identity', 'texts' => ['text_1', 'text_17']],
+            'pengaturan' => ['identity', 'contact', 'texts' => ['text_1', 'text_17']],
             'beranda' => ['stats', 'images', 'texts' => ['text_5', 'text_8']],
             'profil' => ['village', 'images'],
             'potensi' => ['potentials', 'images'],
@@ -219,6 +292,7 @@ class SiteContent
             return $value;
         };
         $out = $walk($default, $input, '');
+        self::validateContacts($out);
         foreach (['news', 'potentials', 'products', 'gallery', 'services'] as $list) {
             if (isset($out[$list])) {
                 $seen = [];
