@@ -6,8 +6,10 @@
         <p>Terbitkan pengalaman warga, termasuk kritik yang relevan. Tolak spam dan kiriman yang memuat data pribadi. Hanya ulasan terbit yang masuk dalam rata-rata.</p>
     </div>
     <div class="cms-rating-summary">
-        <strong>{{ $summary['total'] ? number_format($summary['average'],1,',','.') : '—' }} <span aria-hidden="true">★</span></strong>
-        <span>{{ $summary['total'] }} ulasan terbit</span>
+        @if($summary['total'])
+            <strong>{{ number_format($summary['average'],1,',','.') }} <span aria-hidden="true">★</span></strong>
+        @endif
+        <span>{{ $summary['total'] ? $summary['total'].' ulasan terbit' : 'Belum ada ulasan terbit' }}</span>
     </div>
 </section>
 <nav class="moderation-tabs" aria-label="Status ulasan">

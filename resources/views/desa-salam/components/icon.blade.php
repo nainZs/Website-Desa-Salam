@@ -39,5 +39,41 @@
         @case('star')
             <path d="m12 2 3 6.4 7 1-5 4.9 1.2 7L12 18l-6.2 3.3 1.2-7-5-4.9 7-1Z"/>
             @break
+        @case('dashboard')
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+            @break
+        @case('home')
+            <path d="m3 10 9-7 9 7v11H3zM9 21v-8h6v8"/>
+            @break
+        @case('office')
+            <path d="m2 8 10-5 10 5H2M3 21h18M5 10v9m5-9v9m5-9v9m5-9v9"/>
+            @break
+        @case('leaf')
+            <path d="M20 3C7 2 2 9 6 16c8 5 15-1 14-13ZM4 21 16 9"/>
+            @break
+        @case('document')
+            <path d="M14 3H5v18h14V8zM14 3v5h5M8 12h8M8 16h6"/>
+            @break
+        @case('calendar')
+            <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/>
+            @break
+        @case('users')
+            <circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3m2-16a3 3 0 0 1 0 6m1 3a5 5 0 0 1 3 5v2"/>
+            @break
+        @case('settings')
+            <path d="m9 3-1 3-3 1-2 4 2 2v4l4 2 3-1 3 1 4-3v-3l2-3-3-3h-3l-2-4z"/><circle cx="12" cy="12" r="3"/>
+            @break
+        @case('eye')
+            <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>
+            @break
+        @case('menu')
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+            @break
+        @case('close')
+            <path d="m6 6 12 12M6 18 18 6"/>
+            @break
+        @case('plus')
+            <path d="M12 4v16M4 12h16"/>
+            @break
     @endswitch
 </svg>

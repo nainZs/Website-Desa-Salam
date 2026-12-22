@@ -2,10 +2,27 @@ import '../../css/desa-salam/cms.css';
 import '../../css/desa-salam/community.css';
 const menu=document.querySelector('[data-menu]');const sidebar=document.querySelector('#cms-nav');
 menu?.addEventListener('click',()=>{const open=sidebar.classList.toggle('is-open');menu.setAttribute('aria-expanded',String(open));});
+// Tekan di luar menu untuk menutupnya di ponsel.
+document.addEventListener('click', event => {
+    if (sidebar?.classList.contains('is-open') && !event.target.closest('#cms-nav, [data-menu]')) {
+        sidebar.classList.remove('is-open');
+        menu?.setAttribute('aria-expanded', 'false');
+    }
+});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'){sidebar?.classList.remove('is-open');menu?.setAttribute('aria-expanded','false');}});
 const uniqueId = () => crypto.randomUUID?.() ?? Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2, '0')).join('');
 const uploadedImages=[];
-let dirty=false;const editor=document.querySelector('[data-editor]');editor?.addEventListener('input',()=>{dirty=true;document.querySelector('[data-save-status]').textContent='Ada perubahan yang belum disimpan.';});
+let dirty = false;
+const editor = document.querySelector('[data-editor]');
+function markDirty() {
+    dirty = true;
+    const status = document.querySelector('[data-save-status]');
+    if (status) {
+        status.textContent = 'Ada perubahan yang belum disimpan.';
+        status.closest('.cms-save').classList.add('is-dirty');
+    }
+}
+editor?.addEventListener('input', markDirty);
 window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue='';}});
 function updateEmpty(list){const empty=list.querySelector(':scope > [data-empty-list]');if(empty)empty.disabled=!!list.querySelector(':scope > [data-items] > [data-item]');}
 document.addEventListener('click',event=>{
@@ -30,8 +47,8 @@ document.addEventListener('click',event=>{
  item.scrollIntoView({ block:'center' });
  item.querySelector('input:not([type=hidden]),textarea,select')?.focus({preventScroll:true});
  }
- const move=event.target.closest('[data-move]');if(move){const item=move.closest('[data-item]');const previous=item.previousElementSibling;const next=item.nextElementSibling;if(move.dataset.move==='up'&&previous)item.parentElement.insertBefore(item,previous);if(move.dataset.move==='down'&&next)item.parentElement.insertBefore(next,item);dirty=true;}
- const remove=event.target.closest('[data-remove]');if(remove&&confirm('Ditandai untuk dihapus. Perubahan berlaku setelah disimpan. Lanjutkan?')){const list=remove.closest('[data-list]');remove.closest('[data-item]').remove();updateEmpty(list);dirty=true;}
+ const move=event.target.closest('[data-move]');if(move){const item=move.closest('[data-item]');const previous=item.previousElementSibling;const next=item.nextElementSibling;if(move.dataset.move==='up'&&previous)item.parentElement.insertBefore(item,previous);if(move.dataset.move==='down'&&next)item.parentElement.insertBefore(next,item);markDirty();}
+ const remove=event.target.closest('[data-remove]');if(remove&&confirm('Ditandai untuk dihapus. Perubahan berlaku setelah disimpan. Lanjutkan?')){const list=remove.closest('[data-list]');remove.closest('[data-item]').remove();updateEmpty(list);markDirty();}
 });
 editor?.addEventListener('submit',()=>{
  // Renumber every list, including nested requirement lists, before native form submission.
@@ -42,7 +59,7 @@ editor?.addEventListener('submit',()=>{
  editor.querySelectorAll('[data-list]').forEach(list=>{if(!list.parentElement.closest('[data-list]'))renumber(list);});dirty=false;
 });
 const baseImages=new URL('/assets/desa-salam/images/',location.origin);
-document.addEventListener('change',event=>{if(event.target.matches('[data-image-select]')){const select=event.target;const option=select.selectedOptions[0];select.closest('.cms-field').querySelector('[data-preview]').src=option.dataset.url||new URL(encodeURIComponent(select.value),baseImages).href;dirty=true;}});
+document.addEventListener('change',event=>{if(event.target.matches('[data-image-select]')){const select=event.target;const option=select.selectedOptions[0];select.closest('.cms-field').querySelector('[data-preview]').src=option.dataset.url||new URL(encodeURIComponent(select.value),baseImages).href;markDirty();}});
 for(const form of document.querySelectorAll('[data-upload]'))form.addEventListener('submit',async event=>{event.preventDefault();const status=form.querySelector('[data-upload-status]');const button=form.querySelector('button');button.disabled=true;status.textContent='Mengunggah gambar…';try{const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});const data=await response.json();if(!response.ok)throw new Error(Object.values(data.errors||{}).flat().join(' ')||data.message||'Unggah gagal.');uploadedImages.push(data);document.querySelectorAll('[data-image-select]').forEach(select=>{const option=document.createElement('option');option.value=data.path;option.textContent=data.name;option.dataset.url=data.url;select.append(option);});const figure=document.createElement('figure');const img=document.createElement('img');img.src=data.url;img.alt=data.name;const caption=document.createElement('figcaption');caption.textContent=data.name;figure.append(img,caption);document.querySelector('[data-media-grid]').prepend(figure);status.textContent='Berhasil diunggah. Pilih gambar ini pada kolom yang ingin diganti, lalu simpan perubahan.';form.reset();}catch(error){status.textContent=error.message;}finally{button.disabled=false;}});
 
 const search=document.getElementById('admin-menu-search');search?.addEventListener('input',()=>{const q=search.value.trim().toLocaleLowerCase('id');document.querySelectorAll('#cms-nav nav a:not([aria-disabled])').forEach(a=>a.hidden=!!q&&!a.textContent.toLocaleLowerCase('id').includes(q));});

@@ -102,3 +102,79 @@
 }
 
 .admin-sidebar { scrollbar-width: thin; scrollbar-color: #b9ab94 transparent; }
+
+/* ---------- Penyempurnaan panel ---------- */
+.cms-body main { padding-top: 0; }
+.admin-breadcrumb { margin: 14px 0 18px; }
+.admin-brand > span { font-size: 12px; }
+.admin-body[data-admin-page] .admin-public-link { padding: 9px 16px; border: 1px solid var(--edge); background: var(--raised); font-size: 13px; box-shadow: var(--lift-2); }
+.cms-body .cms-panel > :last-child, .cms-body .cms-panel form > :last-child { margin-bottom: 0; }
+
+.cms-body .cms-intro { display: flex; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 16px 22px; background: transparent; border: 0; border-radius: var(--radius-md); box-shadow: var(--sunk); }
+.cms-body .cms-intro p { margin: 0; max-width: 78ch; }
+.cms-body .cms-intro small { flex-shrink: 0; font-size: 12px; }
+
+/* Judul bagian yang bisa dilipat */
+.cms-body .cms-panel summary { display: flex; align-items: center; gap: 12px; margin-bottom: 0; list-style: none; font-size: 17px; }
+.cms-body .cms-panel summary::-webkit-details-marker { display: none; }
+.cms-body .cms-panel summary::after { content: ''; width: 9px; height: 9px; margin: 0 5px 0 auto; border: solid var(--teal); border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-2px, -2px); transition: transform .18s; }
+.cms-body .cms-panel[open] > summary { margin-bottom: 22px; }
+.cms-body .cms-panel[open] > summary::after { transform: rotate(225deg) translate(-2px, -2px); }
+.cms-account-status { padding: 2px 9px; border-radius: var(--radius-sm); background: var(--inset); color: var(--ink-soft); font-size: 12px; font-weight: 600; }
+.cms-account-status.is-active { background: var(--teal); color: #fff; }
+
+/* Kolom dan daftar */
+.cms-body .cms-fields > label > :is(input, select) { font-weight: 400; }
+.cms-body .cms-panel form > .cms-fields + .button { margin-top: 22px; }
+.cms-body .cms-item { border-radius: var(--radius-md); padding: 20px; }
+.cms-body .cms-item > legend { max-width: 100%; font-size: 14px; overflow-wrap: anywhere; }
+.cms-item-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.cms-item:not(.cms-item-simple) > .cms-item-actions { padding-top: 16px; border-top: 1px solid var(--edge); }
+.cms-body .cms-item-actions :is(.button, .cms-remove) { margin: 0; min-height: 38px; padding: 7px 14px; font-size: 13px; font-weight: 600; }
+.cms-body .cms-item-actions .cms-remove { margin-left: auto; }
+.cms-body .cms-remove:hover { background: #f8e3dc; }
+.cms-body .cms-list-title { grid-column: 1 / -1; margin: 4px 0 -10px; font-size: 13px; }
+
+.cms-list-stats > [data-items] { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.cms-body .cms-list-stats .cms-item { margin: 0; padding: 14px 16px 16px; }
+.cms-body .cms-list-stats .cms-fields { grid-template-columns: 1fr; }
+
+.cms-body .cms-item-simple { position: relative; display: flex; align-items: center; gap: 10px; margin: 0 0 10px; padding: 0; border: 0; background: transparent; }
+.cms-body .cms-item-simple > legend, .cms-body .cms-item-simple .cms-field > label { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.cms-body .cms-item-simple .cms-field { flex: 1; }
+.cms-body .cms-item-simple .cms-field input { margin-top: 0; }
+.cms-body .cms-item-simple .cms-item-actions { flex-wrap: nowrap; margin-top: 0; }
+
+/* Batang simpan */
+.cms-body .cms-save { padding: 14px 18px; }
+.cms-body .cms-save > span { color: var(--ink-soft); }
+.cms-body .cms-save.is-dirty > span { color: var(--teal); font-weight: 600; }
+
+/* Unggah gambar */
+.cms-upload { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; }
+.cms-body .cms-upload > label { flex: 1 1 300px; margin: 0; }
+.cms-body .cms-upload > p { flex-basis: 100%; margin: 0; }
+.cms-body .cms-upload > p:empty { display: none; }
+.cms-body input[type=file] { padding: 7px; }
+.cms-body input[type=file]::file-selector-button { margin-right: 12px; padding: 7px 14px; border: 1px solid var(--edge); border-radius: 999px; background: var(--raised); color: var(--teal); font: inherit; font-weight: 600; cursor: pointer; }
+.cms-media:empty { display: none; }
+
+/* Dashboard */
+.admin-body .quick-admin-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cms-body .admin-panel h2 { font-size: 18px; margin: 0; }
+.cms-body .panel-heading { margin-bottom: 14px; }
+
+@media (max-width: 1180px) {
+  .cms-list-stats > [data-items] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .cms-body .cms-intro { flex-direction: column; align-items: flex-start; padding: 14px 16px; }
+  .cms-body .cms-item-simple { flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--edge); border-radius: 0; }
+  .cms-body .cms-item-simple .cms-field { flex-basis: 100%; }
+  .cms-body .cms-item-simple .cms-item-actions { width: 100%; }
+  .cms-body .cms-item-actions :is(.button, .cms-remove) { min-height: 44px; padding-inline: 10px; }
+  .cms-body .cms-item { padding: 16px 14px; }
+  .cms-body .cms-item-simple { padding: 0 0 14px; }
+  .admin-sidebar.is-open { top: 0; z-index: 60; }
+  .cms-upload > .button { width: 100%; }
+}
