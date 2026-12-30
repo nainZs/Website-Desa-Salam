@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="robots" content="noindex,nofollow">
+    <script>
+// Demo: tidak ada yang dikirim atau disimpan.
+(() => {
+    let jeda;
+    window.addEventListener('beforeunload', e => e.stopImmediatePropagation(), true);
+    document.addEventListener('submit', e => {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const pesan = document.getElementById('pesan-demo');
+        pesan.hidden = false;
+        clearTimeout(jeda);
+        jeda = setTimeout(() => { pesan.hidden = true; }, 4000);
+    }, true);
+})();
+</script>
+<title>Ulasan Pengguna | Demo Admin Desa Salam</title>
+    <link rel="preload" as="style" href="/Website-Desa-Salam/build/assets/cms-BPsxngsv.css" /><link rel="preload" as="style" href="/Website-Desa-Salam/build/assets/community-Bfiy-pPL.css" /><link rel="preload" as="style" href="/Website-Desa-Salam/build/assets/theme-admin-C3AQaDQY.css" /><link rel="modulepreload" as="script" href="/Website-Desa-Salam/build/assets/cms-BS31JjPj.js" /><link rel="stylesheet" href="/Website-Desa-Salam/build/assets/cms-BPsxngsv.css" /><link rel="stylesheet" href="/Website-Desa-Salam/build/assets/community-Bfiy-pPL.css" /><link rel="stylesheet" href="/Website-Desa-Salam/build/assets/theme-admin-C3AQaDQY.css" /><script type="module" src="/Website-Desa-Salam/build/assets/cms-BS31JjPj.js"></script></head>
+<body class="admin-body cms-body" data-admin-page="ulasan">
+    <a href="#konten" class="skip-link">Langsung ke konten</a>
+
+    
+    <aside class="admin-sidebar" id="cms-nav">
+        <a class="admin-brand" href="/Website-Desa-Salam/demo-admin/">
+            <strong>DESA SALAM</strong>
+            <span>Panel admin website</span>
+        </a>
+
+        <nav aria-label="Navigasi administrator">
+                                                                                        <a href="/Website-Desa-Salam/demo-admin/" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+            </svg>
+                            <span>Dashboard</span>
+                        </a>
+                                                                                    <span class="nav-label">Website</span>
+                                                                            <a href="/Website-Desa-Salam/demo-admin/beranda/" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m3 10 9-7 9 7v11H3zM9 21v-8h6v8"/>
+            </svg>
+                            <span>Beranda</span>
+                        </a>
+                                                                                <a href="/Website-Desa-Salam/demo-admin/profil/" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m2 8 10-5 10 5H2M3 21h18M5 10v9m5-9v9m5-9v9m5-9v9"/>
+            </svg>
+                            <span>Profil Desa</span>
+                        </a>
+                                                                                <a href="/Website-Desa-Salam/demo-admin/potensi/" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 3C7 2 2 9 6 16c8 5 15-1 14-13ZM4 21 16 9"/>
+            </svg>
+                            <span>Potensi Desa</span>
+                        </a>
+                                                                                    <span class="nav-label">Konten</span>
+                                                                            <a href="/Website-Desa-Salam/demo-admin/berita/" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 3H5v18h14V8zM14 3v5h5M8 12h8M8 16h6"/>
+            </svg>
+                            <span>Berita &amp; Informasi</span>
+                        </a>
+                                                                                <a href="/Website-Desa-Salam/demo-admin/ulasan/"  aria-current="page" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m12 2 3 6.4 7 1-5 4.9 1.2 7L12 18l-6.2 3.3 1.2-7-5-4.9 7-1Z"/>
+            </svg>
+                            <span>Ulasan Pengguna</span>
+                        </a>
+                                                                                <a href="/Website-Desa-Salam/demo-admin/galeri/" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="16" cy="8" r="2"/><path d="m3 18 6-7 6 7 3-3 3 3"/>
+            </svg>
+                            <span>Galeri</span>
+                        </a>
+                                                                                <a href="/Website-Desa-Salam/demo-admin/umkm/" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10v11h16V10M3 3h18l1 6c0 4-5 4-5 0-1 4-5 4-5 0-1 4-5 4-5 0-1 4-5 4-5 0zM9 21v-7h6v7"/>
+            </svg>
+                            <span>UMKM</span>
+                        </a>
+                                                                                    <span class="nav-label">Layanan Publik</span>
+                                                                            <a href="/Website-Desa-Salam/demo-admin/layanan/" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/>
+            </svg>
+                            <span>Layanan &amp; Jam Kantor</span>
+                        </a>
+                                                                                    <span class="nav-label">Sistem</span>
+                                                                            <a href="/Website-Desa-Salam/demo-admin/pengguna/" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3m2-16a3 3 0 0 1 0 6m1 3a5 5 0 0 1 3 5v2"/>
+            </svg>
+                            <span>Pengguna Admin</span>
+                        </a>
+                                                                                <a href="/Website-Desa-Salam/demo-admin/pengaturan/" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 3-1 3-3 1-2 4 2 2v4l4 2 3-1 3 1 4-3v-3l2-3-3-3h-3l-2-4z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+                            <span>Pengaturan</span>
+                        </a>
+                                                        </nav>
+
+        <div class="sidebar-account">
+            <span class="cms-initial" aria-hidden="true">P</span>
+            <div>
+                <strong>Petugas Demo</strong>
+                <span><i></i> Admin</span>
+            </div>
+        </div>
+        <form class="cms-logout">
+                        <button type="submit">Keluar</button>
+        </form>
+    </aside>
+
+    <div class="admin-shell">
+        
+        <header class="admin-topbar">
+            <div>
+                <button class="admin-menu icon-button" data-menu aria-label="Buka menu admin" aria-controls="cms-nav" aria-expanded="false">
+                    <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+                </button>
+                <h1>Ulasan Pengguna</h1>
+                <p>Kelola informasi dan konten website desa</p>
+            </div>
+            <div class="admin-header-actions">
+                <label class="admin-global-search">
+                    <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>
+            </svg>
+                    <span class="sr-only">Cari menu admin</span>
+                    <input id="admin-menu-search" type="search" placeholder="Cari menu…" autocomplete="off">
+                </label>
+                <span class="badge badge-green">Admin</span>
+                <span class="cms-initial" aria-hidden="true">P</span>
+            </div>
+        </header>
+
+        <main id="konten" tabindex="-1"><div role="note" style="margin:12px 0 16px;padding:12px 16px;border-radius:12px;background:#0d4f55;color:#fff;font-weight:600;line-height:1.5">Demo admin: silakan coba menu dan formulirnya. Perubahan tidak disimpan, dan isinya data contoh.</div>
+            <div class="admin-breadcrumb">
+                <span>Panel Admin / Ulasan Pengguna</span>
+                <a href="/Website-Desa-Salam/" class="admin-public-link" target="_blank" rel="noopener">
+                    <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+                    Lihat Website
+                </a>
+            </div>
+
+                        
+            <section class="cms-panel cms-board">
+    <div>
+        <h2>Moderasi ulasan</h2>
+        <p>Terbitkan pengalaman warga, termasuk kritik yang relevan. Tolak spam dan kiriman yang memuat data pribadi. Hanya ulasan terbit yang masuk dalam rata-rata.</p>
+    </div>
+    <div class="cms-rating-summary">
+                    <strong>4,0 <span aria-hidden="true">★</span></strong>
+                <span>1 ulasan terbit</span>
+    </div>
+</section>
+<nav class="moderation-tabs" aria-label="Status ulasan">
+            <a href="/Website-Desa-Salam/demo-admin/ulasan/" >Menunggu <span>1</span></a>
+            <a href="/Website-Desa-Salam/demo-admin/ulasan/approved/" >Terbit <span>1</span></a>
+            <a href="/Website-Desa-Salam/demo-admin/ulasan/rejected/"  aria-current="page" >Ditolak <span>1</span></a>
+    </nav>
+    <section class="cms-panel review-moderation">
+        <article class="review-card">
+    <div class="review-author">
+        <span class="review-avatar" aria-hidden="true">C</span>
+        <div><strong>Contoh Spam</strong>
+        <time datetime="2026-12-30T03:35:55+00:00">30 Desember 2026</time></div>
+    </div>
+    <div class="review-stars" role="img" aria-label="1 dari 5 bintang">
+                    <span class="filled"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m12 2 3 6.4 7 1-5 4.9 1.2 7L12 18l-6.2 3.3 1.2-7-5-4.9 7-1Z"/>
+            </svg>
+</span>
+                    <span class=""><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m12 2 3 6.4 7 1-5 4.9 1.2 7L12 18l-6.2 3.3 1.2-7-5-4.9 7-1Z"/>
+            </svg>
+</span>
+                    <span class=""><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m12 2 3 6.4 7 1-5 4.9 1.2 7L12 18l-6.2 3.3 1.2-7-5-4.9 7-1Z"/>
+            </svg>
+</span>
+                    <span class=""><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m12 2 3 6.4 7 1-5 4.9 1.2 7L12 18l-6.2 3.3 1.2-7-5-4.9 7-1Z"/>
+            </svg>
+</span>
+                    <span class=""><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m12 2 3 6.4 7 1-5 4.9 1.2 7L12 18l-6.2 3.3 1.2-7-5-4.9 7-1Z"/>
+            </svg>
+</span>
+            </div>
+    <p>Contoh kiriman yang tidak ada hubungannya dengan desa.</p>
+</article>
+        <div>
+                        <form>
+                                                <input type="hidden" name="previous" value="rejected">
+                                                    <button class="button button-primary" type="submit" name="status" value="approved">Terbitkan</button>
+                            </form>
+        </div>
+    </section>
+        </main>
+
+        <footer class="admin-footer">
+            <span>© 2026 Pemerintah Desa Salam</span>
+            <span>Kecamatan Salam, Kabupaten Magelang</span>
+        </footer>
+    </div>
+<div id="pesan-demo" role="status" hidden style="position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:100;width:max-content;max-width:calc(100% - 32px);padding:12px 18px;border-radius:12px;background:#0d4f55;color:#fff;font-weight:600;box-shadow:0 4px 16px #0005">Ini hanya demo, jadi tidak ada yang disimpan.</div>
+</body>
+</html>

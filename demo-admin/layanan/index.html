@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="robots" content="noindex,nofollow">
+    <script>
+// Demo: tidak ada yang dikirim atau disimpan.
+(() => {
+    let jeda;
+    window.addEventListener('beforeunload', e => e.stopImmediatePropagation(), true);
+    document.addEventListener('submit', e => {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const pesan = document.getElementById('pesan-demo');
+        pesan.hidden = false;
+        clearTimeout(jeda);
+        jeda = setTimeout(() => { pesan.hidden = true; }, 4000);
+    }, true);
+})();
+</script>
+<title>Layanan &amp; Jam Kantor | Demo Admin Desa Salam</title>
+    <link rel="preload" as="style" href="/Website-Desa-Salam/build/assets/cms-BPsxngsv.css" /><link rel="preload" as="style" href="/Website-Desa-Salam/build/assets/community-Bfiy-pPL.css" /><link rel="preload" as="style" href="/Website-Desa-Salam/build/assets/theme-admin-C3AQaDQY.css" /><link rel="modulepreload" as="script" href="/Website-Desa-Salam/build/assets/cms-BS31JjPj.js" /><link rel="stylesheet" href="/Website-Desa-Salam/build/assets/cms-BPsxngsv.css" /><link rel="stylesheet" href="/Website-Desa-Salam/build/assets/community-Bfiy-pPL.css" /><link rel="stylesheet" href="/Website-Desa-Salam/build/assets/theme-admin-C3AQaDQY.css" /><script type="module" src="/Website-Desa-Salam/build/assets/cms-BS31JjPj.js"></script></head>
+<body class="admin-body cms-body" data-admin-page="layanan">
+    <a href="#konten" class="skip-link">Langsung ke konten</a>
+
+    
+    <aside class="admin-sidebar" id="cms-nav">
+        <a class="admin-brand" href="/Website-Desa-Salam/demo-admin/">
+            <strong>DESA SALAM</strong>
+            <span>Panel admin website</span>
+        </a>
+
+        <nav aria-label="Navigasi administrator">
+                                                                                        <a href="/Website-Desa-Salam/demo-admin/" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+            </svg>
+                            <span>Dashboard</span>
+                        </a>
+                                                                                    <span class="nav-label">Website</span>
+                                                                            <a href="/Website-Desa-Salam/demo-admin/beranda/" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m3 10 9-7 9 7v11H3zM9 21v-8h6v8"/>
+            </svg>
+                            <span>Beranda</span>
+                        </a>
+                                                                                <a href="/Website-Desa-Salam/demo-admin/profil/" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m2 8 10-5 10 5H2M3 21h18M5 10v9m5-9v9m5-9v9m5-9v9"/>
+            </svg>
+                            <span>Profil Desa</span>
+                        </a>
+                                                                                <a href="/Website-Desa-Salam/demo-admin/potensi/" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 3C7 2 2 9 6 16c8 5 15-1 14-13ZM4 21 16 9"/>
+            </svg>
+                            <span>Potensi Desa</span>
+                        </a>
+                                                                                    <span class="nav-label">Konten</span>
+                                                                            <a href="/Website-Desa-Salam/demo-admin/berita/" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 3H5v18h14V8zM14 3v5h5M8 12h8M8 16h6"/>
+            </svg>
+                            <span>Berita &amp; Informasi</span>
+                        </a>
+                                                                                <a href="/Website-Desa-Salam/demo-admin/ulasan/" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m12 2 3 6.4 7 1-5 4.9 1.2 7L12 18l-6.2 3.3 1.2-7-5-4.9 7-1Z"/>
+            </svg>
+                            <span>Ulasan Pengguna</span>
+                        </a>
+                                                                                <a href="/Website-Desa-Salam/demo-admin/galeri/" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="16" cy="8" r="2"/><path d="m3 18 6-7 6 7 3-3 3 3"/>
+            </svg>
+                            <span>Galeri</span>
+                        </a>
+                                                                                <a href="/Website-Desa-Salam/demo-admin/umkm/" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10v11h16V10M3 3h18l1 6c0 4-5 4-5 0-1 4-5 4-5 0-1 4-5 4-5 0-1 4-5 4-5 0zM9 21v-7h6v7"/>
+            </svg>
+                            <span>UMKM</span>
+                        </a>
+                                                                                    <span class="nav-label">Layanan Publik</span>
+                                                                            <a href="/Website-Desa-Salam/demo-admin/layanan/"  aria-current="page" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/>
+            </svg>
+                            <span>Layanan &amp; Jam Kantor</span>
+                        </a>
+                                                                                    <span class="nav-label">Sistem</span>
+                                                                            <a href="/Website-Desa-Salam/demo-admin/pengguna/" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3m2-16a3 3 0 0 1 0 6m1 3a5 5 0 0 1 3 5v2"/>
+            </svg>
+                            <span>Pengguna Admin</span>
+                        </a>
+                                                                                <a href="/Website-Desa-Salam/demo-admin/pengaturan/" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 3-1 3-3 1-2 4 2 2v4l4 2 3-1 3 1 4-3v-3l2-3-3-3h-3l-2-4z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+                            <span>Pengaturan</span>
+                        </a>
+                                                        </nav>
+
+        <div class="sidebar-account">
+            <span class="cms-initial" aria-hidden="true">P</span>
+            <div>
+                <strong>Petugas Demo</strong>
+                <span><i></i> Admin</span>
+            </div>
+        </div>
+        <form class="cms-logout">
+                        <button type="submit">Keluar</button>
+        </form>
+    </aside>
+
+    <div class="admin-shell">
+        
+        <header class="admin-topbar">
+            <div>
+                <button class="admin-menu icon-button" data-menu aria-label="Buka menu admin" aria-controls="cms-nav" aria-expanded="false">
+                    <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+                </button>
+                <h1>Layanan &amp; Jam Kantor</h1>
+                <p>Kelola informasi dan konten website desa</p>
+            </div>
+            <div class="admin-header-actions">
+                <label class="admin-global-search">
+                    <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>
+            </svg>
+                    <span class="sr-only">Cari menu admin</span>
+                    <input id="admin-menu-search" type="search" placeholder="Cari menu…" autocomplete="off">
+                </label>
+                <span class="badge badge-green">Admin</span>
+                <span class="cms-initial" aria-hidden="true">P</span>
+            </div>
+        </header>
+
+        <main id="konten" tabindex="-1"><div role="note" style="margin:12px 0 16px;padding:12px 16px;border-radius:12px;background:#0d4f55;color:#fff;font-weight:600;line-height:1.5">Demo admin: silakan coba menu dan formulirnya. Perubahan tidak disimpan, dan isinya data contoh.</div>
+            <div class="admin-breadcrumb">
+                <span>Panel Admin / Layanan &amp; Jam Kantor</span>
+                <a href="/Website-Desa-Salam/" class="admin-public-link" target="_blank" rel="noopener">
+                    <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+                    Lihat Website
+                </a>
+            </div>
+
+                        
+            
+
+<section class="cms-panel cms-intro">
+    <p>
+        Perubahan teks dan gambar berlaku setelah Anda menekan <strong>Simpan perubahan</strong>.
+        Gambar yang diunggah perlu dipilih pada kolom gambar yang sesuai.
+    </p>
+    <small>Versi konten: 1 · 22/12/2026 22:14 WIB</small>
+</section>
+
+    <section class="cms-panel cms-board">
+        <div>
+            <h2>Magelang Smart Service</h2>
+            <p>Warga mengajukan layanan melalui aplikasi MSS. Gunakan halaman ini untuk memperbarui persyaratan dan jam kantor.</p>
+        </div>
+        <a href="https://play.google.com/store/apps/details?id=com.magelangkab.magelang_smart_service" target="_blank" rel="noopener noreferrer" class="button button-outline">Lihat di Google Play ↗</a>
+    </section>
+
+
+<form class="cms-editor" data-editor>
+            <input type="hidden" name="revision" value="1">
+
+            <details class="cms-panel" open>
+            <summary>Informasi persyaratan</summary>
+            <div class="cms-list " data-list data-prefix="data[services]" data-token="__NEW_7a612490__">
+        <div data-items>
+                                            <fieldset class="cms-item" data-item>
+                    <legend>Item 1 · Surat Pengantar</legend>
+                    <div class="cms-fields">
+                    <input type="hidden" name="data[services][0][id]" value="pengantar" data-auto-id>
+                    <div class="cms-field">
+        <label for="f-9eaa09653bae6010423fe15f67b705ac">Judul</label>
+                    <input
+                id="f-9eaa09653bae6010423fe15f67b705ac"
+                type="text"
+                name="data[services][0][title]"
+                value="Surat Pengantar"
+                maxlength="20000"
+                                                            >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-df7536958ca2e7cfd25667383975458b">Deskripsi singkat</label>
+                    <textarea id="f-df7536958ca2e7cfd25667383975458b" name="data[services][0][text]" rows="3" maxlength="20000">Pengantar administrasi kependudukan dan keperluan umum.</textarea>
+            </div>
+                    <h3 class="cms-list-title">Persyaratan</h3>
+    
+    <div class="cms-list " data-list data-prefix="data[services][0][requirements]" data-token="__NEW_ad429327__">
+        <div data-items>
+                                            <fieldset class="cms-item cms-item-simple" data-item>
+                    <legend>Persyaratan 1</legend>
+                    <div class="cms-field">
+        <label for="f-6915d033bb58d9125f102b844b4bb1c5">Persyaratan</label>
+                    <input
+                id="f-6915d033bb58d9125f102b844b4bb1c5"
+                type="text"
+                name="data[services][0][requirements][0]"
+                value="Fotokopi KTP"
+                maxlength="20000"
+                                                            >
+                        </div>
+                                            <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus</button>
+</div>
+                                    </fieldset>
+                                            <fieldset class="cms-item cms-item-simple" data-item>
+                    <legend>Persyaratan 2</legend>
+                    <div class="cms-field">
+        <label for="f-d8d60ead27a34e69b90eb4052de4d1b0">Persyaratan</label>
+                    <input
+                id="f-d8d60ead27a34e69b90eb4052de4d1b0"
+                type="text"
+                name="data[services][0][requirements][1]"
+                value="Fotokopi Kartu Keluarga"
+                maxlength="20000"
+                                                            >
+                        </div>
+                                            <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus</button>
+</div>
+                                    </fieldset>
+                                            <fieldset class="cms-item cms-item-simple" data-item>
+                    <legend>Persyaratan 3</legend>
+                    <div class="cms-field">
+        <label for="f-e833c863d5412a8b9eb88a74ed9c3237">Persyaratan</label>
+                    <input
+                id="f-e833c863d5412a8b9eb88a74ed9c3237"
+                type="text"
+                name="data[services][0][requirements][2]"
+                value="Surat pengantar RT/RW sesuai kebutuhan layanan"
+                maxlength="20000"
+                                                            >
+                        </div>
+                                            <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus</button>
+</div>
+                                    </fieldset>
+                    </div>
+
+        
+        <template data-template>
+            <fieldset class="cms-item cms-item-simple" data-item>
+                <legend>Item baru</legend>
+                <div class="cms-field">
+        <label for="f-9d9b913800551c4e008b4cf441cd85fa">Persyaratan</label>
+                    <input
+                id="f-9d9b913800551c4e008b4cf441cd85fa"
+                type="text"
+                name="data[services][0][requirements][__NEW_ad429327__]"
+                value="Fotokopi KTP"
+                maxlength="20000"
+                                                            >
+                        </div>
+                                    <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus</button>
+</div>
+                            </fieldset>
+        </template>
+
+        <input type="hidden" data-empty-list name="data[services][0][requirements]" value="__EMPTY_LIST__" disabled>
+                    <button type="button" class="button button-outline" data-add>+ Tambah persyaratan</button>
+            </div>
+            </div>
+                                            <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus item</button>
+</div>
+                                    </fieldset>
+                                            <fieldset class="cms-item" data-item>
+                    <legend>Item 2 · Keterangan Domisili</legend>
+                    <div class="cms-fields">
+                    <input type="hidden" name="data[services][1][id]" value="domisili" data-auto-id>
+                    <div class="cms-field">
+        <label for="f-631e5f5e381432cfd8b2ea517d74df5a">Judul</label>
+                    <input
+                id="f-631e5f5e381432cfd8b2ea517d74df5a"
+                type="text"
+                name="data[services][1][title]"
+                value="Keterangan Domisili"
+                maxlength="20000"
+                                                            >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-41fff99105dcf80c4c683d5d6f90a834">Deskripsi singkat</label>
+                    <textarea id="f-41fff99105dcf80c4c683d5d6f90a834" name="data[services][1][text]" rows="3" maxlength="20000">Informasi syarat dan proses surat keterangan domisili.</textarea>
+            </div>
+                    <h3 class="cms-list-title">Persyaratan</h3>
+    
+    <div class="cms-list " data-list data-prefix="data[services][1][requirements]" data-token="__NEW_16383cae__">
+        <div data-items>
+                                            <fieldset class="cms-item cms-item-simple" data-item>
+                    <legend>Persyaratan 1</legend>
+                    <div class="cms-field">
+        <label for="f-d415958b2c529ab65eec65ba58747e36">Persyaratan</label>
+                    <input
+                id="f-d415958b2c529ab65eec65ba58747e36"
+                type="text"
+                name="data[services][1][requirements][0]"
+                value="Fotokopi KTP dan Kartu Keluarga"
+                maxlength="20000"
+                                                            >
+                        </div>
+                                            <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus</button>
+</div>
+                                    </fieldset>
+                                            <fieldset class="cms-item cms-item-simple" data-item>
+                    <legend>Persyaratan 2</legend>
+                    <div class="cms-field">
+        <label for="f-6d9d07ce4e584424a77cf73cd02c61ed">Persyaratan</label>
+                    <input
+                id="f-6d9d07ce4e584424a77cf73cd02c61ed"
+                type="text"
+                name="data[services][1][requirements][1]"
+                value="Pengantar RT/RW"
+                maxlength="20000"
+                                                            >
+                        </div>
+                                            <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus</button>
+</div>
+                                    </fieldset>
+                                            <fieldset class="cms-item cms-item-simple" data-item>
+                    <legend>Persyaratan 3</legend>
+                    <div class="cms-field">
+        <label for="f-8acd48f395d13cce18dba18f1b11f119">Persyaratan</label>
+                    <input
+                id="f-8acd48f395d13cce18dba18f1b11f119"
+                type="text"
+                name="data[services][1][requirements][2]"
+                value="Konfirmasi kelengkapan kepada petugas desa"
+                maxlength="20000"
+                                                            >
+                        </div>
+                                            <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus</button>
+</div>
+                                    </fieldset>
+                    </div>
+
+        
+        <template data-template>
+            <fieldset class="cms-item cms-item-simple" data-item>
+                <legend>Item baru</legend>
+                <div class="cms-field">
+        <label for="f-481ac3786f83b3dc48ab6719908089df">Persyaratan</label>
+                    <input
+                id="f-481ac3786f83b3dc48ab6719908089df"
+                type="text"
+                name="data[services][1][requirements][__NEW_16383cae__]"
+                value="Fotokopi KTP"
+                maxlength="20000"
+                                                            >
+                        </div>
+                                    <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus</button>
+</div>
+                            </fieldset>
+        </template>
+
+        <input type="hidden" data-empty-list name="data[services][1][requirements]" value="__EMPTY_LIST__" disabled>
+                    <button type="button" class="button button-outline" data-add>+ Tambah persyaratan</button>
+            </div>
+            </div>
+                                            <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus item</button>
+</div>
+                                    </fieldset>
+                                            <fieldset class="cms-item" data-item>
+                    <legend>Item 3 · Keterangan Usaha</legend>
+                    <div class="cms-fields">
+                    <input type="hidden" name="data[services][2][id]" value="usaha" data-auto-id>
+                    <div class="cms-field">
+        <label for="f-a6461847a29f09d082cd5560130d035d">Judul</label>
+                    <input
+                id="f-a6461847a29f09d082cd5560130d035d"
+                type="text"
+                name="data[services][2][title]"
+                value="Keterangan Usaha"
+                maxlength="20000"
+                                                            >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-1c13ebd7aa474ab973caad103537aa9a">Deskripsi singkat</label>
+                    <textarea id="f-1c13ebd7aa474ab973caad103537aa9a" name="data[services][2][text]" rows="3" maxlength="20000">Dokumen pendukung untuk usaha warga Desa Salam.</textarea>
+            </div>
+                    <h3 class="cms-list-title">Persyaratan</h3>
+    
+    <div class="cms-list " data-list data-prefix="data[services][2][requirements]" data-token="__NEW_122a30b8__">
+        <div data-items>
+                                            <fieldset class="cms-item cms-item-simple" data-item>
+                    <legend>Persyaratan 1</legend>
+                    <div class="cms-field">
+        <label for="f-424d27029fe4450525f1de9f92f12d39">Persyaratan</label>
+                    <input
+                id="f-424d27029fe4450525f1de9f92f12d39"
+                type="text"
+                name="data[services][2][requirements][0]"
+                value="Fotokopi KTP dan Kartu Keluarga"
+                maxlength="20000"
+                                                            >
+                        </div>
+                                            <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus</button>
+</div>
+                                    </fieldset>
+                                            <fieldset class="cms-item cms-item-simple" data-item>
+                    <legend>Persyaratan 2</legend>
+                    <div class="cms-field">
+        <label for="f-12484fa71c6b41106c7be399b7faed50">Persyaratan</label>
+                    <input
+                id="f-12484fa71c6b41106c7be399b7faed50"
+                type="text"
+                name="data[services][2][requirements][1]"
+                value="Data lokasi dan jenis usaha"
+                maxlength="20000"
+                                                            >
+                        </div>
+                                            <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus</button>
+</div>
+                                    </fieldset>
+                                            <fieldset class="cms-item cms-item-simple" data-item>
+                    <legend>Persyaratan 3</legend>
+                    <div class="cms-field">
+        <label for="f-dfaa276474614805532af70b479fa23a">Persyaratan</label>
+                    <input
+                id="f-dfaa276474614805532af70b479fa23a"
+                type="text"
+                name="data[services][2][requirements][2]"
+                value="Surat pengantar RT/RW"
+                maxlength="20000"
+                                                            >
+                        </div>
+                                            <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus</button>
+</div>
+                                    </fieldset>
+                    </div>
+
+        
+        <template data-template>
+            <fieldset class="cms-item cms-item-simple" data-item>
+                <legend>Item baru</legend>
+                <div class="cms-field">
+        <label for="f-09646ed8d9c84c13d5a2964c284333a0">Persyaratan</label>
+                    <input
+                id="f-09646ed8d9c84c13d5a2964c284333a0"
+                type="text"
+                name="data[services][2][requirements][__NEW_122a30b8__]"
+                value="Fotokopi KTP"
+                maxlength="20000"
+                                                            >
+                        </div>
+                                    <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus</button>
+</div>
+                            </fieldset>
+        </template>
+
+        <input type="hidden" data-empty-list name="data[services][2][requirements]" value="__EMPTY_LIST__" disabled>
+                    <button type="button" class="button button-outline" data-add>+ Tambah persyaratan</button>
+            </div>
+            </div>
+                                            <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus item</button>
+</div>
+                                    </fieldset>
+                                            <fieldset class="cms-item" data-item>
+                    <legend>Item 4 · Administrasi Kependudukan</legend>
+                    <div class="cms-fields">
+                    <input type="hidden" name="data[services][3][id]" value="penduduk" data-auto-id>
+                    <div class="cms-field">
+        <label for="f-295af442916d562c041e5b67b4860a81">Judul</label>
+                    <input
+                id="f-295af442916d562c041e5b67b4860a81"
+                type="text"
+                name="data[services][3][title]"
+                value="Administrasi Kependudukan"
+                maxlength="20000"
+                                                            >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-2d52e9388cc7b676cd03fa6152b8aae7">Deskripsi singkat</label>
+                    <textarea id="f-2d52e9388cc7b676cd03fa6152b8aae7" name="data[services][3][text]" rows="3" maxlength="20000">Panduan perubahan data dan dokumen kependudukan.</textarea>
+            </div>
+                    <h3 class="cms-list-title">Persyaratan</h3>
+    
+    <div class="cms-list " data-list data-prefix="data[services][3][requirements]" data-token="__NEW_72014902__">
+        <div data-items>
+                                            <fieldset class="cms-item cms-item-simple" data-item>
+                    <legend>Persyaratan 1</legend>
+                    <div class="cms-field">
+        <label for="f-eb84df2314d472eed589d0eb96855e96">Persyaratan</label>
+                    <input
+                id="f-eb84df2314d472eed589d0eb96855e96"
+                type="text"
+                name="data[services][3][requirements][0]"
+                value="Kartu Keluarga"
+                maxlength="20000"
+                                                            >
+                        </div>
+                                            <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus</button>
+</div>
+                                    </fieldset>
+                                            <fieldset class="cms-item cms-item-simple" data-item>
+                    <legend>Persyaratan 2</legend>
+                    <div class="cms-field">
+        <label for="f-76f4e7d56351bf7b757c929f30ad84f7">Persyaratan</label>
+                    <input
+                id="f-76f4e7d56351bf7b757c929f30ad84f7"
+                type="text"
+                name="data[services][3][requirements][1]"
+                value="Identitas pemohon"
+                maxlength="20000"
+                                                            >
+                        </div>
+                                            <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus</button>
+</div>
+                                    </fieldset>
+                                            <fieldset class="cms-item cms-item-simple" data-item>
+                    <legend>Persyaratan 3</legend>
+                    <div class="cms-field">
+        <label for="f-cab7a42fcea47123dec0b93dffc46f8c">Persyaratan</label>
+                    <input
+                id="f-cab7a42fcea47123dec0b93dffc46f8c"
+                type="text"
+                name="data[services][3][requirements][2]"
+                value="Dokumen pendukung sesuai perubahan data"
+                maxlength="20000"
+                                                            >
+                        </div>
+                                            <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus</button>
+</div>
+                                    </fieldset>
+                    </div>
+
+        
+        <template data-template>
+            <fieldset class="cms-item cms-item-simple" data-item>
+                <legend>Item baru</legend>
+                <div class="cms-field">
+        <label for="f-963dfa5e9ce482009d4d1f9f00e2ed1c">Persyaratan</label>
+                    <input
+                id="f-963dfa5e9ce482009d4d1f9f00e2ed1c"
+                type="text"
+                name="data[services][3][requirements][__NEW_72014902__]"
+                value="Fotokopi KTP"
+                maxlength="20000"
+                                                            >
+                        </div>
+                                    <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus</button>
+</div>
+                            </fieldset>
+        </template>
+
+        <input type="hidden" data-empty-list name="data[services][3][requirements]" value="__EMPTY_LIST__" disabled>
+                    <button type="button" class="button button-outline" data-add>+ Tambah persyaratan</button>
+            </div>
+            </div>
+                                            <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus item</button>
+</div>
+                                    </fieldset>
+                    </div>
+
+        
+        <template data-template>
+            <fieldset class="cms-item" data-item>
+                <legend>Item baru</legend>
+                <div class="cms-fields">
+                    <input type="hidden" name="data[services][__NEW_7a612490__][id]" value="pengantar" data-auto-id>
+                    <div class="cms-field">
+        <label for="f-947d27a4e686df7575d908eba0389f59">Judul</label>
+                    <input
+                id="f-947d27a4e686df7575d908eba0389f59"
+                type="text"
+                name="data[services][__NEW_7a612490__][title]"
+                value="Surat Pengantar"
+                maxlength="20000"
+                                                            >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-c5ef6ed166b3ea05f039accfde2b8fc8">Deskripsi singkat</label>
+                    <textarea id="f-c5ef6ed166b3ea05f039accfde2b8fc8" name="data[services][__NEW_7a612490__][text]" rows="3" maxlength="20000">Pengantar administrasi kependudukan dan keperluan umum.</textarea>
+            </div>
+                    <h3 class="cms-list-title">Persyaratan</h3>
+    
+    <div class="cms-list " data-list data-prefix="data[services][__NEW_7a612490__][requirements]" data-token="__NEW_ea38667b__">
+        <div data-items>
+                                            <fieldset class="cms-item cms-item-simple" data-item>
+                    <legend>Persyaratan 1</legend>
+                    <div class="cms-field">
+        <label for="f-e7a19c50ab3ab021703d874ea86b8a2e">Persyaratan</label>
+                    <input
+                id="f-e7a19c50ab3ab021703d874ea86b8a2e"
+                type="text"
+                name="data[services][__NEW_7a612490__][requirements][0]"
+                value="Fotokopi KTP"
+                maxlength="20000"
+                                                            >
+                        </div>
+                                            <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus</button>
+</div>
+                                    </fieldset>
+                                            <fieldset class="cms-item cms-item-simple" data-item>
+                    <legend>Persyaratan 2</legend>
+                    <div class="cms-field">
+        <label for="f-f0d0da77e5790c62f9cb97046a4b648d">Persyaratan</label>
+                    <input
+                id="f-f0d0da77e5790c62f9cb97046a4b648d"
+                type="text"
+                name="data[services][__NEW_7a612490__][requirements][1]"
+                value="Fotokopi Kartu Keluarga"
+                maxlength="20000"
+                                                            >
+                        </div>
+                                            <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus</button>
+</div>
+                                    </fieldset>
+                                            <fieldset class="cms-item cms-item-simple" data-item>
+                    <legend>Persyaratan 3</legend>
+                    <div class="cms-field">
+        <label for="f-8ec5780cc865f591f9c95b1b9e6692d7">Persyaratan</label>
+                    <input
+                id="f-8ec5780cc865f591f9c95b1b9e6692d7"
+                type="text"
+                name="data[services][__NEW_7a612490__][requirements][2]"
+                value="Surat pengantar RT/RW sesuai kebutuhan layanan"
+                maxlength="20000"
+                                                            >
+                        </div>
+                                            <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus</button>
+</div>
+                                    </fieldset>
+                    </div>
+
+        
+        <template data-template>
+            <fieldset class="cms-item cms-item-simple" data-item>
+                <legend>Item baru</legend>
+                <div class="cms-field">
+        <label for="f-ba1a4288c61c5643a4d85dbf61cc7286">Persyaratan</label>
+                    <input
+                id="f-ba1a4288c61c5643a4d85dbf61cc7286"
+                type="text"
+                name="data[services][__NEW_7a612490__][requirements][__NEW_ea38667b__]"
+                value="Fotokopi KTP"
+                maxlength="20000"
+                                                            >
+                        </div>
+                                    <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus</button>
+</div>
+                            </fieldset>
+        </template>
+
+        <input type="hidden" data-empty-list name="data[services][__NEW_7a612490__][requirements]" value="__EMPTY_LIST__" disabled>
+                    <button type="button" class="button button-outline" data-add>+ Tambah persyaratan</button>
+            </div>
+            </div>
+                                    <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus item</button>
+</div>
+                            </fieldset>
+        </template>
+
+        <input type="hidden" data-empty-list name="data[services]" value="__EMPTY_LIST__" disabled>
+                    <button type="button" class="button button-outline" data-add>+ Tambah item</button>
+            </div>
+        </details>
+            <details class="cms-panel" open>
+            <summary>Jam pelayanan</summary>
+            <div class="cms-fields">
+                    <div class="cms-field">
+        <label for="f-70d63555d6faae3dcd4044d4c9b0e869">Hari pelayanan utama</label>
+                    <input
+                id="f-70d63555d6faae3dcd4044d4c9b0e869"
+                type="text"
+                name="data[schedule][monday_days]"
+                value="Senin – Kamis"
+                maxlength="20000"
+                                                            >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-7b89062cde3b5fb336a58c6b9ee79a31">Jam pelayanan utama</label>
+                    <input
+                id="f-7b89062cde3b5fb336a58c6b9ee79a31"
+                type="text"
+                name="data[schedule][monday_hours]"
+                value="08.00 – 14.00 WIB"
+                maxlength="20000"
+                                                            >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-976abf014d3dee0edea0e2250052cb9e">Hari pelayanan singkat</label>
+                    <input
+                id="f-976abf014d3dee0edea0e2250052cb9e"
+                type="text"
+                name="data[schedule][friday_days]"
+                value="Jumat"
+                maxlength="20000"
+                                                            >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-d396fd1de9870091fb5d69ff63bc7751">Jam pelayanan singkat</label>
+                    <input
+                id="f-d396fd1de9870091fb5d69ff63bc7751"
+                type="text"
+                name="data[schedule][friday_hours]"
+                value="08.00 – 11.00 WIB"
+                maxlength="20000"
+                                                            >
+                        </div>
+            </div>
+        </details>
+            <details class="cms-panel" open>
+            <summary>Gambar halaman</summary>
+            <div class="cms-fields">
+                    <div class="cms-field">
+        <label for="f-45e2c8e62ba854f3748b3f881ca4be60">Foto pelayanan kantor desa</label>
+                    <img class="cms-image-preview" src="/Website-Desa-Salam/assets/desa-salam/images/layanan-hero.webp" alt="Pratinjau gambar" data-preview>
+            <select name="data[images][image_1]" id="f-45e2c8e62ba854f3748b3f881ca4be60" data-image-select>
+                                    <option value="admin-avatar.webp" >admin-avatar.webp</option>
+                                    <option value="alam.svg" >alam.svg</option>
+                                    <option value="album-irigasi.webp" >album-irigasi.webp</option>
+                                    <option value="album-kerjabakti.webp" >album-kerjabakti.webp</option>
+                                    <option value="album-musyawarah.webp" >album-musyawarah.webp</option>
+                                    <option value="album-panen.webp" >album-panen.webp</option>
+                                    <option value="album-pasar.webp" >album-pasar.webp</option>
+                                    <option value="album-posyandu.webp" >album-posyandu.webp</option>
+                                    <option value="banner-admin.webp" >banner-admin.webp</option>
+                                    <option value="beras.webp" >beras.webp</option>
+                                    <option value="berita-hero.webp" >berita-hero.webp</option>
+                                    <option value="budaya.webp" >budaya.webp</option>
+                                    <option value="desa-udara.webp" >desa-udara.webp</option>
+                                    <option value="foto-perangkat.svg" >foto-perangkat.svg</option>
+                                    <option value="gunung.webp" >gunung.webp</option>
+                                    <option value="header-avatar.webp" >header-avatar.webp</option>
+                                    <option value="irigasi.webp" >irigasi.webp</option>
+                                    <option value="kabut.webp" >kabut.webp</option>
+                                    <option value="kegiatan-cerita.webp" >kegiatan-cerita.webp</option>
+                                    <option value="kegiatan-hero.webp" >kegiatan-hero.webp</option>
+                                    <option value="kelapa.webp" >kelapa.webp</option>
+                                    <option value="kerajinan.svg" >kerajinan.svg</option>
+                                    <option value="keripik.webp" >keripik.webp</option>
+                                    <option value="kkn.webp" >kkn.webp</option>
+                                    <option value="layanan-hero.webp" selected>layanan-hero.webp</option>
+                                    <option value="logo-magelang.png" >logo-magelang.png</option>
+                                    <option value="mark.svg" >mark.svg</option>
+                                    <option value="mss-beranda.webp" >mss-beranda.webp</option>
+                                    <option value="mss-ikon.webp" >mss-ikon.webp</option>
+                                    <option value="mss-masuk.webp" >mss-masuk.webp</option>
+                                    <option value="musyawarah.webp" >musyawarah.webp</option>
+                                    <option value="panen.webp" >panen.webp</option>
+                                    <option value="pangan.svg" >pangan.svg</option>
+                                    <option value="perikanan.webp" >perikanan.webp</option>
+                                    <option value="pertanian.webp" >pertanian.webp</option>
+                                    <option value="peternakan.webp" >peternakan.webp</option>
+                                    <option value="posyandu.webp" >posyandu.webp</option>
+                                    <option value="sawah-hero.webp" >sawah-hero.webp</option>
+                                    <option value="sawah-jauh.webp" >sawah-jauh.webp</option>
+                                    <option value="sawah.svg" >sawah.svg</option>
+                                    <option value="umkm.webp" >umkm.webp</option>
+                                    <option value="vector-1.svg" >vector-1.svg</option>
+                                    <option value="vector-2.svg" >vector-2.svg</option>
+                                    <option value="vector-3.svg" >vector-3.svg</option>
+                                    <option value="vector.svg" >vector.svg</option>
+                                            </select>
+            </div>
+            </div>
+        </details>
+            <details class="cms-panel" open>
+            <summary>Informasi yang dapat diperbarui</summary>
+            <div class="cms-fields">
+                    <div class="cms-field">
+        <label for="f-a5a55da1c5ad2a251e16bd107818a3c7">Jam istirahat</label>
+                    <input
+                id="f-a5a55da1c5ad2a251e16bd107818a3c7"
+                type="text"
+                name="data[texts][text_12]"
+                value="12.00 – 13.00 WIB"
+                maxlength="20000"
+                                                            >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-81c2db4c0e4f2a149d601d75448e94c2">Nama kantor pelayanan</label>
+                    <input
+                id="f-81c2db4c0e4f2a149d601d75448e94c2"
+                type="text"
+                name="data[texts][text_14]"
+                value="Kantor Desa Salam"
+                maxlength="20000"
+                                                            >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-273e40c716d9c9dfaf433d5f140aca38">Kecamatan dan kabupaten</label>
+                    <input
+                id="f-273e40c716d9c9dfaf433d5f140aca38"
+                type="text"
+                name="data[texts][text_33]"
+                value="Kecamatan Salam, Kabupaten Magelang"
+                maxlength="20000"
+                                                            >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-836dcb4bd898ccd894e9fc9325d02c8c">Provinsi dan kode pos</label>
+                    <input
+                id="f-836dcb4bd898ccd894e9fc9325d02c8c"
+                type="text"
+                name="data[texts][text_34]"
+                value="Jawa Tengah 56484"
+                maxlength="20000"
+                                                            >
+                        </div>
+            </div>
+        </details>
+    
+    <div class="cms-save">
+        <button type="submit" class="button button-primary">Simpan perubahan</button>
+        <span data-save-status role="status">Belum ada perubahan.</span>
+    </div>
+</form>
+
+
+<section class="cms-panel">
+    <h2>Unggah gambar</h2>
+    <p>JPG, PNG, WebP atau GIF, maksimal 5 MB dan 6000 × 6000 piksel.</p>
+    <form class="cms-upload" data-upload>
+                <label>
+            Pilih gambar
+            <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif" required>
+        </label>
+        <button type="submit" class="button button-primary">Unggah gambar</button>
+        <p role="status" data-upload-status></p>
+    </form>
+    <div class="cms-media" data-media-grid>
+            </div>
+</section>
+
+        </main>
+
+        <footer class="admin-footer">
+            <span>© 2026 Pemerintah Desa Salam</span>
+            <span>Kecamatan Salam, Kabupaten Magelang</span>
+        </footer>
+    </div>
+<div id="pesan-demo" role="status" hidden style="position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:100;width:max-content;max-width:calc(100% - 32px);padding:12px 18px;border-radius:12px;background:#0d4f55;color:#fff;font-weight:600;box-shadow:0 4px 16px #0005">Ini hanya demo, jadi tidak ada yang disimpan.</div>
+</body>
+</html>

@@ -1,0 +1,995 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="robots" content="noindex,nofollow">
+    <script>
+// Demo: tidak ada yang dikirim atau disimpan.
+(() => {
+    let jeda;
+    window.addEventListener('beforeunload', e => e.stopImmediatePropagation(), true);
+    document.addEventListener('submit', e => {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const pesan = document.getElementById('pesan-demo');
+        pesan.hidden = false;
+        clearTimeout(jeda);
+        jeda = setTimeout(() => { pesan.hidden = true; }, 4000);
+    }, true);
+})();
+</script>
+<title>Berita &amp; Papan Informasi | Demo Admin Desa Salam</title>
+    <link rel="preload" as="style" href="/Website-Desa-Salam/build/assets/cms-BPsxngsv.css" /><link rel="preload" as="style" href="/Website-Desa-Salam/build/assets/community-Bfiy-pPL.css" /><link rel="preload" as="style" href="/Website-Desa-Salam/build/assets/theme-admin-C3AQaDQY.css" /><link rel="modulepreload" as="script" href="/Website-Desa-Salam/build/assets/cms-BS31JjPj.js" /><link rel="stylesheet" href="/Website-Desa-Salam/build/assets/cms-BPsxngsv.css" /><link rel="stylesheet" href="/Website-Desa-Salam/build/assets/community-Bfiy-pPL.css" /><link rel="stylesheet" href="/Website-Desa-Salam/build/assets/theme-admin-C3AQaDQY.css" /><script type="module" src="/Website-Desa-Salam/build/assets/cms-BS31JjPj.js"></script></head>
+<body class="admin-body cms-body" data-admin-page="berita">
+    <a href="#konten" class="skip-link">Langsung ke konten</a>
+
+    
+    <aside class="admin-sidebar" id="cms-nav">
+        <a class="admin-brand" href="/Website-Desa-Salam/demo-admin/">
+            <strong>DESA SALAM</strong>
+            <span>Panel admin website</span>
+        </a>
+
+        <nav aria-label="Navigasi administrator">
+                                                                                        <a href="/Website-Desa-Salam/demo-admin/" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+            </svg>
+                            <span>Dashboard</span>
+                        </a>
+                                                                                    <span class="nav-label">Website</span>
+                                                                            <a href="/Website-Desa-Salam/demo-admin/beranda/" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m3 10 9-7 9 7v11H3zM9 21v-8h6v8"/>
+            </svg>
+                            <span>Beranda</span>
+                        </a>
+                                                                                <a href="/Website-Desa-Salam/demo-admin/profil/" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m2 8 10-5 10 5H2M3 21h18M5 10v9m5-9v9m5-9v9m5-9v9"/>
+            </svg>
+                            <span>Profil Desa</span>
+                        </a>
+                                                                                <a href="/Website-Desa-Salam/demo-admin/potensi/" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 3C7 2 2 9 6 16c8 5 15-1 14-13ZM4 21 16 9"/>
+            </svg>
+                            <span>Potensi Desa</span>
+                        </a>
+                                                                                    <span class="nav-label">Konten</span>
+                                                                            <a href="/Website-Desa-Salam/demo-admin/berita/"  aria-current="page" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 3H5v18h14V8zM14 3v5h5M8 12h8M8 16h6"/>
+            </svg>
+                            <span>Berita &amp; Informasi</span>
+                        </a>
+                                                                                <a href="/Website-Desa-Salam/demo-admin/ulasan/" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m12 2 3 6.4 7 1-5 4.9 1.2 7L12 18l-6.2 3.3 1.2-7-5-4.9 7-1Z"/>
+            </svg>
+                            <span>Ulasan Pengguna</span>
+                        </a>
+                                                                                <a href="/Website-Desa-Salam/demo-admin/galeri/" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="16" cy="8" r="2"/><path d="m3 18 6-7 6 7 3-3 3 3"/>
+            </svg>
+                            <span>Galeri</span>
+                        </a>
+                                                                                <a href="/Website-Desa-Salam/demo-admin/umkm/" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10v11h16V10M3 3h18l1 6c0 4-5 4-5 0-1 4-5 4-5 0-1 4-5 4-5 0-1 4-5 4-5 0zM9 21v-7h6v7"/>
+            </svg>
+                            <span>UMKM</span>
+                        </a>
+                                                                                    <span class="nav-label">Layanan Publik</span>
+                                                                            <a href="/Website-Desa-Salam/demo-admin/layanan/" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/>
+            </svg>
+                            <span>Layanan &amp; Jam Kantor</span>
+                        </a>
+                                                                                    <span class="nav-label">Sistem</span>
+                                                                            <a href="/Website-Desa-Salam/demo-admin/pengguna/" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3m2-16a3 3 0 0 1 0 6m1 3a5 5 0 0 1 3 5v2"/>
+            </svg>
+                            <span>Pengguna Admin</span>
+                        </a>
+                                                                                <a href="/Website-Desa-Salam/demo-admin/pengaturan/" >
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 3-1 3-3 1-2 4 2 2v4l4 2 3-1 3 1 4-3v-3l2-3-3-3h-3l-2-4z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+                            <span>Pengaturan</span>
+                        </a>
+                                                        </nav>
+
+        <div class="sidebar-account">
+            <span class="cms-initial" aria-hidden="true">P</span>
+            <div>
+                <strong>Petugas Demo</strong>
+                <span><i></i> Admin</span>
+            </div>
+        </div>
+        <form class="cms-logout">
+                        <button type="submit">Keluar</button>
+        </form>
+    </aside>
+
+    <div class="admin-shell">
+        
+        <header class="admin-topbar">
+            <div>
+                <button class="admin-menu icon-button" data-menu aria-label="Buka menu admin" aria-controls="cms-nav" aria-expanded="false">
+                    <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+                </button>
+                <h1>Berita &amp; Papan Informasi</h1>
+                <p>Kelola informasi dan konten website desa</p>
+            </div>
+            <div class="admin-header-actions">
+                <label class="admin-global-search">
+                    <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>
+            </svg>
+                    <span class="sr-only">Cari menu admin</span>
+                    <input id="admin-menu-search" type="search" placeholder="Cari menu…" autocomplete="off">
+                </label>
+                <span class="badge badge-green">Admin</span>
+                <span class="cms-initial" aria-hidden="true">P</span>
+            </div>
+        </header>
+
+        <main id="konten" tabindex="-1"><div role="note" style="margin:12px 0 16px;padding:12px 16px;border-radius:12px;background:#0d4f55;color:#fff;font-weight:600;line-height:1.5">Demo admin: silakan coba menu dan formulirnya. Perubahan tidak disimpan, dan isinya data contoh.</div>
+            <div class="admin-breadcrumb">
+                <span>Panel Admin / Berita &amp; Papan Informasi</span>
+                <a href="/Website-Desa-Salam/" class="admin-public-link" target="_blank" rel="noopener">
+                    <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+                    Lihat Website
+                </a>
+            </div>
+
+                        
+            
+
+<section class="cms-panel cms-intro">
+    <p>
+        Perubahan teks dan gambar berlaku setelah Anda menekan <strong>Simpan perubahan</strong>.
+        Gambar yang diunggah perlu dipilih pada kolom gambar yang sesuai.
+    </p>
+    <small>Versi konten: 1 · 22/12/2026 22:14 WIB</small>
+</section>
+
+    <section class="cms-panel cms-board" id="pengumuman">
+        <div>
+            <h2>Papan informasi</h2>
+            <p>
+                Pilih kategori <strong>Pengumuman</strong> atau <strong>Kegiatan</strong> untuk menampilkan tulisan di papan informasi.
+                Sertakan hari, jam, dan lokasi di deskripsi singkat. Urutan teratas muncul lebih dulu.
+            </p>
+        </div>
+        <div class="news-buttons">
+            <button type="button" class="button button-outline" data-add-news>+ Buat berita</button>
+            <button type="button" class="button button-primary" data-add-notice>+ Buat pengumuman</button>
+        </div>
+        <datalist id="news-categories">
+                            <option value="Pengumuman">
+                            <option value="Kegiatan">
+                            <option value="Pemerintahan">
+                            <option value="Kesehatan">
+                            <option value="Infrastruktur">
+                            <option value="UMKM">
+                    </datalist>
+    </section>
+
+
+<form class="cms-editor" data-editor>
+            <input type="hidden" name="revision" value="1">
+
+            <details class="cms-panel" open>
+            <summary>Berita dan pengumuman</summary>
+            <div class="cms-list " data-list data-prefix="data[news]" data-token="__NEW_1c14dfe5__">
+        <div data-items>
+                                            <fieldset class="cms-item" data-item>
+                    <legend>Publikasi 1 · Musyawarah Desa Bahas Rencana Pembangunan Jalan Dusun Kalitengah</legend>
+                    <div class="cms-fields">
+                    <input type="hidden" name="data[news][0][slug]" value="musyawarah-pembangunan" data-auto-id>
+                    <div class="cms-field">
+        <label for="f-df21267f4c5f0dcc0a7a16acadef5a8f">Judul</label>
+                    <input
+                id="f-df21267f4c5f0dcc0a7a16acadef5a8f"
+                type="text"
+                name="data[news][0][title]"
+                value="Musyawarah Desa Bahas Rencana Pembangunan Jalan Dusun Kalitengah"
+                maxlength="20000"
+                                required                            >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-8b22ed78692dbd5f5396c63ab0b8c077">Kategori</label>
+                    <input
+                id="f-8b22ed78692dbd5f5396c63ab0b8c077"
+                type="text"
+                name="data[news][0][category]"
+                value="Pemerintahan"
+                maxlength="20000"
+                 list="news-categories"                                             >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-82b1be3a0c75514d202417de8e23f65b">Tanggal publikasi</label>
+                    <input
+                id="f-82b1be3a0c75514d202417de8e23f65b"
+                type="text"
+                name="data[news][0][date]"
+                value="8 September 2026"
+                maxlength="20000"
+                                                            >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-fc7ad434b8c52de0c8b483f1c7c3b359">Gambar</label>
+                    <img class="cms-image-preview" src="/Website-Desa-Salam/assets/desa-salam/images/pertanian.webp" alt="Pratinjau gambar" data-preview>
+            <select name="data[news][0][image]" id="f-fc7ad434b8c52de0c8b483f1c7c3b359" data-image-select>
+                                    <option value="admin-avatar.webp" >admin-avatar.webp</option>
+                                    <option value="alam.svg" >alam.svg</option>
+                                    <option value="album-irigasi.webp" >album-irigasi.webp</option>
+                                    <option value="album-kerjabakti.webp" >album-kerjabakti.webp</option>
+                                    <option value="album-musyawarah.webp" >album-musyawarah.webp</option>
+                                    <option value="album-panen.webp" >album-panen.webp</option>
+                                    <option value="album-pasar.webp" >album-pasar.webp</option>
+                                    <option value="album-posyandu.webp" >album-posyandu.webp</option>
+                                    <option value="banner-admin.webp" >banner-admin.webp</option>
+                                    <option value="beras.webp" >beras.webp</option>
+                                    <option value="berita-hero.webp" >berita-hero.webp</option>
+                                    <option value="budaya.webp" >budaya.webp</option>
+                                    <option value="desa-udara.webp" >desa-udara.webp</option>
+                                    <option value="foto-perangkat.svg" >foto-perangkat.svg</option>
+                                    <option value="gunung.webp" >gunung.webp</option>
+                                    <option value="header-avatar.webp" >header-avatar.webp</option>
+                                    <option value="irigasi.webp" >irigasi.webp</option>
+                                    <option value="kabut.webp" >kabut.webp</option>
+                                    <option value="kegiatan-cerita.webp" >kegiatan-cerita.webp</option>
+                                    <option value="kegiatan-hero.webp" >kegiatan-hero.webp</option>
+                                    <option value="kelapa.webp" >kelapa.webp</option>
+                                    <option value="kerajinan.svg" >kerajinan.svg</option>
+                                    <option value="keripik.webp" >keripik.webp</option>
+                                    <option value="kkn.webp" >kkn.webp</option>
+                                    <option value="layanan-hero.webp" >layanan-hero.webp</option>
+                                    <option value="logo-magelang.png" >logo-magelang.png</option>
+                                    <option value="mark.svg" >mark.svg</option>
+                                    <option value="mss-beranda.webp" >mss-beranda.webp</option>
+                                    <option value="mss-ikon.webp" >mss-ikon.webp</option>
+                                    <option value="mss-masuk.webp" >mss-masuk.webp</option>
+                                    <option value="musyawarah.webp" >musyawarah.webp</option>
+                                    <option value="panen.webp" >panen.webp</option>
+                                    <option value="pangan.svg" >pangan.svg</option>
+                                    <option value="perikanan.webp" >perikanan.webp</option>
+                                    <option value="pertanian.webp" selected>pertanian.webp</option>
+                                    <option value="peternakan.webp" >peternakan.webp</option>
+                                    <option value="posyandu.webp" >posyandu.webp</option>
+                                    <option value="sawah-hero.webp" >sawah-hero.webp</option>
+                                    <option value="sawah-jauh.webp" >sawah-jauh.webp</option>
+                                    <option value="sawah.svg" >sawah.svg</option>
+                                    <option value="umkm.webp" >umkm.webp</option>
+                                    <option value="vector-1.svg" >vector-1.svg</option>
+                                    <option value="vector-2.svg" >vector-2.svg</option>
+                                    <option value="vector-3.svg" >vector-3.svg</option>
+                                    <option value="vector.svg" >vector.svg</option>
+                                            </select>
+            </div>
+                    <div class="cms-field">
+        <label for="f-eb60236436500f8535a2d59b6099e86c">Deskripsi singkat</label>
+                    <textarea id="f-eb60236436500f8535a2d59b6099e86c" name="data[news][0][text]" rows="3" maxlength="20000">Pemerintah Desa Salam menggelar musyawarah bersama seluruh kepala dusun dan tokoh masyarakat untuk membahas rencana pembangunan jalan penghubung antar-dusun sepanjang 1,8 kilometer.</textarea>
+            </div>
+                    <div class="cms-field">
+        <label for="f-a97ec88c96f62ae85e66541f0c57824b">Isi artikel</label>
+                    <textarea id="f-a97ec88c96f62ae85e66541f0c57824b" name="data[news][0][body]" rows="3" maxlength="20000">Musyawarah menjadi ruang untuk menyampaikan aspirasi, menentukan prioritas, dan merencanakan pembangunan desa secara bersama. Artikel ini menampilkan naskah contoh dari desain Figma dan perlu diverifikasi sebelum publikasi resmi.</textarea>
+            </div>
+            </div>
+                                            <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus item</button>
+</div>
+                                    </fieldset>
+                                            <fieldset class="cms-item" data-item>
+                    <legend>Publikasi 2 · Musyawarah Desa Ungkap Prioritas Pembangunan 2026</legend>
+                    <div class="cms-fields">
+                    <input type="hidden" name="data[news][1][slug]" value="musyawarah-warga" data-auto-id>
+                    <div class="cms-field">
+        <label for="f-b1698c6e77e337fea5702345eda3d670">Judul</label>
+                    <input
+                id="f-b1698c6e77e337fea5702345eda3d670"
+                type="text"
+                name="data[news][1][title]"
+                value="Musyawarah Desa Ungkap Prioritas Pembangunan 2026"
+                maxlength="20000"
+                                required                            >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-ca3c9658b2a9487147b49a666d871f15">Kategori</label>
+                    <input
+                id="f-ca3c9658b2a9487147b49a666d871f15"
+                type="text"
+                name="data[news][1][category]"
+                value="Pemerintahan"
+                maxlength="20000"
+                 list="news-categories"                                             >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-acd359aef943bc1c7e1eeecc13303027">Tanggal publikasi</label>
+                    <input
+                id="f-acd359aef943bc1c7e1eeecc13303027"
+                type="text"
+                name="data[news][1][date]"
+                value="18 September 2026"
+                maxlength="20000"
+                                                            >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-9457fbfbb3fef6ce7f4f652d460b5ffc">Gambar</label>
+                    <img class="cms-image-preview" src="/Website-Desa-Salam/assets/desa-salam/images/musyawarah.webp" alt="Pratinjau gambar" data-preview>
+            <select name="data[news][1][image]" id="f-9457fbfbb3fef6ce7f4f652d460b5ffc" data-image-select>
+                                    <option value="admin-avatar.webp" >admin-avatar.webp</option>
+                                    <option value="alam.svg" >alam.svg</option>
+                                    <option value="album-irigasi.webp" >album-irigasi.webp</option>
+                                    <option value="album-kerjabakti.webp" >album-kerjabakti.webp</option>
+                                    <option value="album-musyawarah.webp" >album-musyawarah.webp</option>
+                                    <option value="album-panen.webp" >album-panen.webp</option>
+                                    <option value="album-pasar.webp" >album-pasar.webp</option>
+                                    <option value="album-posyandu.webp" >album-posyandu.webp</option>
+                                    <option value="banner-admin.webp" >banner-admin.webp</option>
+                                    <option value="beras.webp" >beras.webp</option>
+                                    <option value="berita-hero.webp" >berita-hero.webp</option>
+                                    <option value="budaya.webp" >budaya.webp</option>
+                                    <option value="desa-udara.webp" >desa-udara.webp</option>
+                                    <option value="foto-perangkat.svg" >foto-perangkat.svg</option>
+                                    <option value="gunung.webp" >gunung.webp</option>
+                                    <option value="header-avatar.webp" >header-avatar.webp</option>
+                                    <option value="irigasi.webp" >irigasi.webp</option>
+                                    <option value="kabut.webp" >kabut.webp</option>
+                                    <option value="kegiatan-cerita.webp" >kegiatan-cerita.webp</option>
+                                    <option value="kegiatan-hero.webp" >kegiatan-hero.webp</option>
+                                    <option value="kelapa.webp" >kelapa.webp</option>
+                                    <option value="kerajinan.svg" >kerajinan.svg</option>
+                                    <option value="keripik.webp" >keripik.webp</option>
+                                    <option value="kkn.webp" >kkn.webp</option>
+                                    <option value="layanan-hero.webp" >layanan-hero.webp</option>
+                                    <option value="logo-magelang.png" >logo-magelang.png</option>
+                                    <option value="mark.svg" >mark.svg</option>
+                                    <option value="mss-beranda.webp" >mss-beranda.webp</option>
+                                    <option value="mss-ikon.webp" >mss-ikon.webp</option>
+                                    <option value="mss-masuk.webp" >mss-masuk.webp</option>
+                                    <option value="musyawarah.webp" selected>musyawarah.webp</option>
+                                    <option value="panen.webp" >panen.webp</option>
+                                    <option value="pangan.svg" >pangan.svg</option>
+                                    <option value="perikanan.webp" >perikanan.webp</option>
+                                    <option value="pertanian.webp" >pertanian.webp</option>
+                                    <option value="peternakan.webp" >peternakan.webp</option>
+                                    <option value="posyandu.webp" >posyandu.webp</option>
+                                    <option value="sawah-hero.webp" >sawah-hero.webp</option>
+                                    <option value="sawah-jauh.webp" >sawah-jauh.webp</option>
+                                    <option value="sawah.svg" >sawah.svg</option>
+                                    <option value="umkm.webp" >umkm.webp</option>
+                                    <option value="vector-1.svg" >vector-1.svg</option>
+                                    <option value="vector-2.svg" >vector-2.svg</option>
+                                    <option value="vector-3.svg" >vector-3.svg</option>
+                                    <option value="vector.svg" >vector.svg</option>
+                                            </select>
+            </div>
+                    <div class="cms-field">
+        <label for="f-efcce6ae792490cf943572f4249edf42">Deskripsi singkat</label>
+                    <textarea id="f-efcce6ae792490cf943572f4249edf42" name="data[news][1][text]" rows="3" maxlength="20000">Warga dan perangkat desa membahas prioritas pembangunan melalui musyawarah bersama.</textarea>
+            </div>
+                    <div class="cms-field">
+        <label for="f-fba49b97a3869cc43ece54777ca51c8a">Isi artikel</label>
+                    <textarea id="f-fba49b97a3869cc43ece54777ca51c8a" name="data[news][1][body]" rows="3" maxlength="20000">Pertemuan menghadirkan perangkat desa dan perwakilan masyarakat. Isi ini merupakan contoh materi dari desain untuk pengujian antarmuka.</textarea>
+            </div>
+            </div>
+                                            <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus item</button>
+</div>
+                                    </fieldset>
+                                            <fieldset class="cms-item" data-item>
+                    <legend>Publikasi 3 · Saluran Irigasi Baru, Harapan Baru bagi Petani Salam</legend>
+                    <div class="cms-fields">
+                    <input type="hidden" name="data[news][2][slug]" value="irigasi-desa" data-auto-id>
+                    <div class="cms-field">
+        <label for="f-1ea170bd7c8ad797cbad6040bf009fca">Judul</label>
+                    <input
+                id="f-1ea170bd7c8ad797cbad6040bf009fca"
+                type="text"
+                name="data[news][2][title]"
+                value="Saluran Irigasi Baru, Harapan Baru bagi Petani Salam"
+                maxlength="20000"
+                                required                            >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-6d62dcdda2daa66c6dd10e5026c3b82a">Kategori</label>
+                    <input
+                id="f-6d62dcdda2daa66c6dd10e5026c3b82a"
+                type="text"
+                name="data[news][2][category]"
+                value="Infrastruktur"
+                maxlength="20000"
+                 list="news-categories"                                             >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-36f608eb407f814bbc5b0da26b270e1c">Tanggal publikasi</label>
+                    <input
+                id="f-36f608eb407f814bbc5b0da26b270e1c"
+                type="text"
+                name="data[news][2][date]"
+                value="17 September 2026"
+                maxlength="20000"
+                                                            >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-af9a3178cd901b7481abbd54925c591d">Gambar</label>
+                    <img class="cms-image-preview" src="/Website-Desa-Salam/assets/desa-salam/images/irigasi.webp" alt="Pratinjau gambar" data-preview>
+            <select name="data[news][2][image]" id="f-af9a3178cd901b7481abbd54925c591d" data-image-select>
+                                    <option value="admin-avatar.webp" >admin-avatar.webp</option>
+                                    <option value="alam.svg" >alam.svg</option>
+                                    <option value="album-irigasi.webp" >album-irigasi.webp</option>
+                                    <option value="album-kerjabakti.webp" >album-kerjabakti.webp</option>
+                                    <option value="album-musyawarah.webp" >album-musyawarah.webp</option>
+                                    <option value="album-panen.webp" >album-panen.webp</option>
+                                    <option value="album-pasar.webp" >album-pasar.webp</option>
+                                    <option value="album-posyandu.webp" >album-posyandu.webp</option>
+                                    <option value="banner-admin.webp" >banner-admin.webp</option>
+                                    <option value="beras.webp" >beras.webp</option>
+                                    <option value="berita-hero.webp" >berita-hero.webp</option>
+                                    <option value="budaya.webp" >budaya.webp</option>
+                                    <option value="desa-udara.webp" >desa-udara.webp</option>
+                                    <option value="foto-perangkat.svg" >foto-perangkat.svg</option>
+                                    <option value="gunung.webp" >gunung.webp</option>
+                                    <option value="header-avatar.webp" >header-avatar.webp</option>
+                                    <option value="irigasi.webp" selected>irigasi.webp</option>
+                                    <option value="kabut.webp" >kabut.webp</option>
+                                    <option value="kegiatan-cerita.webp" >kegiatan-cerita.webp</option>
+                                    <option value="kegiatan-hero.webp" >kegiatan-hero.webp</option>
+                                    <option value="kelapa.webp" >kelapa.webp</option>
+                                    <option value="kerajinan.svg" >kerajinan.svg</option>
+                                    <option value="keripik.webp" >keripik.webp</option>
+                                    <option value="kkn.webp" >kkn.webp</option>
+                                    <option value="layanan-hero.webp" >layanan-hero.webp</option>
+                                    <option value="logo-magelang.png" >logo-magelang.png</option>
+                                    <option value="mark.svg" >mark.svg</option>
+                                    <option value="mss-beranda.webp" >mss-beranda.webp</option>
+                                    <option value="mss-ikon.webp" >mss-ikon.webp</option>
+                                    <option value="mss-masuk.webp" >mss-masuk.webp</option>
+                                    <option value="musyawarah.webp" >musyawarah.webp</option>
+                                    <option value="panen.webp" >panen.webp</option>
+                                    <option value="pangan.svg" >pangan.svg</option>
+                                    <option value="perikanan.webp" >perikanan.webp</option>
+                                    <option value="pertanian.webp" >pertanian.webp</option>
+                                    <option value="peternakan.webp" >peternakan.webp</option>
+                                    <option value="posyandu.webp" >posyandu.webp</option>
+                                    <option value="sawah-hero.webp" >sawah-hero.webp</option>
+                                    <option value="sawah-jauh.webp" >sawah-jauh.webp</option>
+                                    <option value="sawah.svg" >sawah.svg</option>
+                                    <option value="umkm.webp" >umkm.webp</option>
+                                    <option value="vector-1.svg" >vector-1.svg</option>
+                                    <option value="vector-2.svg" >vector-2.svg</option>
+                                    <option value="vector-3.svg" >vector-3.svg</option>
+                                    <option value="vector.svg" >vector.svg</option>
+                                            </select>
+            </div>
+                    <div class="cms-field">
+        <label for="f-21e75dff66cc67fb75fe191730caf50a">Deskripsi singkat</label>
+                    <textarea id="f-21e75dff66cc67fb75fe191730caf50a" name="data[news][2][text]" rows="3" maxlength="20000">Kegiatan bersama warga untuk menjaga kelancaran pengairan lahan pertanian.</textarea>
+            </div>
+                    <div class="cms-field">
+        <label for="f-c52eb005c09cb5d40e6e8f0509e6d476">Isi artikel</label>
+                    <textarea id="f-c52eb005c09cb5d40e6e8f0509e6d476" name="data[news][2][body]" rows="3" maxlength="20000">Pengelolaan irigasi menjadi bagian penting dari kegiatan pertanian desa. Materi ini adalah contoh desain.</textarea>
+            </div>
+            </div>
+                                            <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus item</button>
+</div>
+                                    </fieldset>
+                                            <fieldset class="cms-item" data-item>
+                    <legend>Publikasi 4 · Posyandu Desa Salam Mendampingi Balita dan Lansia</legend>
+                    <div class="cms-fields">
+                    <input type="hidden" name="data[news][3][slug]" value="posyandu" data-auto-id>
+                    <div class="cms-field">
+        <label for="f-152c60cd5610363197aa9a43303ef70f">Judul</label>
+                    <input
+                id="f-152c60cd5610363197aa9a43303ef70f"
+                type="text"
+                name="data[news][3][title]"
+                value="Posyandu Desa Salam Mendampingi Balita dan Lansia"
+                maxlength="20000"
+                                required                            >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-7dcd86b6b1d53c7fcc883be563f2466e">Kategori</label>
+                    <input
+                id="f-7dcd86b6b1d53c7fcc883be563f2466e"
+                type="text"
+                name="data[news][3][category]"
+                value="Kesehatan"
+                maxlength="20000"
+                 list="news-categories"                                             >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-1ba4695511faf61b2b50bbf52fa01729">Tanggal publikasi</label>
+                    <input
+                id="f-1ba4695511faf61b2b50bbf52fa01729"
+                type="text"
+                name="data[news][3][date]"
+                value="16 September 2026"
+                maxlength="20000"
+                                                            >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-4eb2aea46e765d4c7ad1d20a7ee1d5a3">Gambar</label>
+                    <img class="cms-image-preview" src="/Website-Desa-Salam/assets/desa-salam/images/posyandu.webp" alt="Pratinjau gambar" data-preview>
+            <select name="data[news][3][image]" id="f-4eb2aea46e765d4c7ad1d20a7ee1d5a3" data-image-select>
+                                    <option value="admin-avatar.webp" >admin-avatar.webp</option>
+                                    <option value="alam.svg" >alam.svg</option>
+                                    <option value="album-irigasi.webp" >album-irigasi.webp</option>
+                                    <option value="album-kerjabakti.webp" >album-kerjabakti.webp</option>
+                                    <option value="album-musyawarah.webp" >album-musyawarah.webp</option>
+                                    <option value="album-panen.webp" >album-panen.webp</option>
+                                    <option value="album-pasar.webp" >album-pasar.webp</option>
+                                    <option value="album-posyandu.webp" >album-posyandu.webp</option>
+                                    <option value="banner-admin.webp" >banner-admin.webp</option>
+                                    <option value="beras.webp" >beras.webp</option>
+                                    <option value="berita-hero.webp" >berita-hero.webp</option>
+                                    <option value="budaya.webp" >budaya.webp</option>
+                                    <option value="desa-udara.webp" >desa-udara.webp</option>
+                                    <option value="foto-perangkat.svg" >foto-perangkat.svg</option>
+                                    <option value="gunung.webp" >gunung.webp</option>
+                                    <option value="header-avatar.webp" >header-avatar.webp</option>
+                                    <option value="irigasi.webp" >irigasi.webp</option>
+                                    <option value="kabut.webp" >kabut.webp</option>
+                                    <option value="kegiatan-cerita.webp" >kegiatan-cerita.webp</option>
+                                    <option value="kegiatan-hero.webp" >kegiatan-hero.webp</option>
+                                    <option value="kelapa.webp" >kelapa.webp</option>
+                                    <option value="kerajinan.svg" >kerajinan.svg</option>
+                                    <option value="keripik.webp" >keripik.webp</option>
+                                    <option value="kkn.webp" >kkn.webp</option>
+                                    <option value="layanan-hero.webp" >layanan-hero.webp</option>
+                                    <option value="logo-magelang.png" >logo-magelang.png</option>
+                                    <option value="mark.svg" >mark.svg</option>
+                                    <option value="mss-beranda.webp" >mss-beranda.webp</option>
+                                    <option value="mss-ikon.webp" >mss-ikon.webp</option>
+                                    <option value="mss-masuk.webp" >mss-masuk.webp</option>
+                                    <option value="musyawarah.webp" >musyawarah.webp</option>
+                                    <option value="panen.webp" >panen.webp</option>
+                                    <option value="pangan.svg" >pangan.svg</option>
+                                    <option value="perikanan.webp" >perikanan.webp</option>
+                                    <option value="pertanian.webp" >pertanian.webp</option>
+                                    <option value="peternakan.webp" >peternakan.webp</option>
+                                    <option value="posyandu.webp" selected>posyandu.webp</option>
+                                    <option value="sawah-hero.webp" >sawah-hero.webp</option>
+                                    <option value="sawah-jauh.webp" >sawah-jauh.webp</option>
+                                    <option value="sawah.svg" >sawah.svg</option>
+                                    <option value="umkm.webp" >umkm.webp</option>
+                                    <option value="vector-1.svg" >vector-1.svg</option>
+                                    <option value="vector-2.svg" >vector-2.svg</option>
+                                    <option value="vector-3.svg" >vector-3.svg</option>
+                                    <option value="vector.svg" >vector.svg</option>
+                                            </select>
+            </div>
+                    <div class="cms-field">
+        <label for="f-a326782110ac01f4a236ab276bdcb9c8">Deskripsi singkat</label>
+                    <textarea id="f-a326782110ac01f4a236ab276bdcb9c8" name="data[news][3][text]" rows="3" maxlength="20000">Pelayanan kesehatan warga berlangsung bersama kader dan petugas desa.</textarea>
+            </div>
+                    <div class="cms-field">
+        <label for="f-6430ee1f228f2a680ad7675093597477">Isi artikel</label>
+                    <textarea id="f-6430ee1f228f2a680ad7675093597477" name="data[news][3][body]" rows="3" maxlength="20000">Kegiatan pelayanan memberi ruang bagi warga untuk mendapatkan informasi kesehatan. Tanggal, jadwal, dan isi perlu diverifikasi pengelola.</textarea>
+            </div>
+            </div>
+                                            <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus item</button>
+</div>
+                                    </fieldset>
+                                            <fieldset class="cms-item" data-item>
+                    <legend>Publikasi 5 · Pelaku UMKM Desa Salam Mengembangkan Produk Lokal</legend>
+                    <div class="cms-fields">
+                    <input type="hidden" name="data[news][4][slug]" value="umkm-lokal" data-auto-id>
+                    <div class="cms-field">
+        <label for="f-091b39b3f659f82bb60fbdd2dad031c4">Judul</label>
+                    <input
+                id="f-091b39b3f659f82bb60fbdd2dad031c4"
+                type="text"
+                name="data[news][4][title]"
+                value="Pelaku UMKM Desa Salam Mengembangkan Produk Lokal"
+                maxlength="20000"
+                                required                            >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-4d7452e6b24c4cf6516aa355f432a4bc">Kategori</label>
+                    <input
+                id="f-4d7452e6b24c4cf6516aa355f432a4bc"
+                type="text"
+                name="data[news][4][category]"
+                value="UMKM"
+                maxlength="20000"
+                 list="news-categories"                                             >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-134e39794a587495d15517d34e8a7b90">Tanggal publikasi</label>
+                    <input
+                id="f-134e39794a587495d15517d34e8a7b90"
+                type="text"
+                name="data[news][4][date]"
+                value="15 September 2026"
+                maxlength="20000"
+                                                            >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-8e2fa6e446168689d9ac771f1ae58036">Gambar</label>
+                    <img class="cms-image-preview" src="/Website-Desa-Salam/assets/desa-salam/images/umkm.webp" alt="Pratinjau gambar" data-preview>
+            <select name="data[news][4][image]" id="f-8e2fa6e446168689d9ac771f1ae58036" data-image-select>
+                                    <option value="admin-avatar.webp" >admin-avatar.webp</option>
+                                    <option value="alam.svg" >alam.svg</option>
+                                    <option value="album-irigasi.webp" >album-irigasi.webp</option>
+                                    <option value="album-kerjabakti.webp" >album-kerjabakti.webp</option>
+                                    <option value="album-musyawarah.webp" >album-musyawarah.webp</option>
+                                    <option value="album-panen.webp" >album-panen.webp</option>
+                                    <option value="album-pasar.webp" >album-pasar.webp</option>
+                                    <option value="album-posyandu.webp" >album-posyandu.webp</option>
+                                    <option value="banner-admin.webp" >banner-admin.webp</option>
+                                    <option value="beras.webp" >beras.webp</option>
+                                    <option value="berita-hero.webp" >berita-hero.webp</option>
+                                    <option value="budaya.webp" >budaya.webp</option>
+                                    <option value="desa-udara.webp" >desa-udara.webp</option>
+                                    <option value="foto-perangkat.svg" >foto-perangkat.svg</option>
+                                    <option value="gunung.webp" >gunung.webp</option>
+                                    <option value="header-avatar.webp" >header-avatar.webp</option>
+                                    <option value="irigasi.webp" >irigasi.webp</option>
+                                    <option value="kabut.webp" >kabut.webp</option>
+                                    <option value="kegiatan-cerita.webp" >kegiatan-cerita.webp</option>
+                                    <option value="kegiatan-hero.webp" >kegiatan-hero.webp</option>
+                                    <option value="kelapa.webp" >kelapa.webp</option>
+                                    <option value="kerajinan.svg" >kerajinan.svg</option>
+                                    <option value="keripik.webp" >keripik.webp</option>
+                                    <option value="kkn.webp" >kkn.webp</option>
+                                    <option value="layanan-hero.webp" >layanan-hero.webp</option>
+                                    <option value="logo-magelang.png" >logo-magelang.png</option>
+                                    <option value="mark.svg" >mark.svg</option>
+                                    <option value="mss-beranda.webp" >mss-beranda.webp</option>
+                                    <option value="mss-ikon.webp" >mss-ikon.webp</option>
+                                    <option value="mss-masuk.webp" >mss-masuk.webp</option>
+                                    <option value="musyawarah.webp" >musyawarah.webp</option>
+                                    <option value="panen.webp" >panen.webp</option>
+                                    <option value="pangan.svg" >pangan.svg</option>
+                                    <option value="perikanan.webp" >perikanan.webp</option>
+                                    <option value="pertanian.webp" >pertanian.webp</option>
+                                    <option value="peternakan.webp" >peternakan.webp</option>
+                                    <option value="posyandu.webp" >posyandu.webp</option>
+                                    <option value="sawah-hero.webp" >sawah-hero.webp</option>
+                                    <option value="sawah-jauh.webp" >sawah-jauh.webp</option>
+                                    <option value="sawah.svg" >sawah.svg</option>
+                                    <option value="umkm.webp" selected>umkm.webp</option>
+                                    <option value="vector-1.svg" >vector-1.svg</option>
+                                    <option value="vector-2.svg" >vector-2.svg</option>
+                                    <option value="vector-3.svg" >vector-3.svg</option>
+                                    <option value="vector.svg" >vector.svg</option>
+                                            </select>
+            </div>
+                    <div class="cms-field">
+        <label for="f-10591ad41aaaaa569af1b3957ba6e860">Deskripsi singkat</label>
+                    <textarea id="f-10591ad41aaaaa569af1b3957ba6e860" name="data[news][4][text]" rows="3" maxlength="20000">Karya dan usaha lokal menjadi bagian dari pertumbuhan ekonomi masyarakat.</textarea>
+            </div>
+                    <div class="cms-field">
+        <label for="f-581907b11d55018f6ddf1373bd7327a6">Isi artikel</label>
+                    <textarea id="f-581907b11d55018f6ddf1373bd7327a6" name="data[news][4][body]" rows="3" maxlength="20000">Materi contoh dari desain Figma untuk menampilkan potensi usaha lokal.</textarea>
+            </div>
+            </div>
+                                            <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus item</button>
+</div>
+                                    </fieldset>
+                                            <fieldset class="cms-item" data-item>
+                    <legend>Publikasi 6 · Mahasiswa KKN Melakukan Sosialisasi Terkait Sampah 2026</legend>
+                    <div class="cms-fields">
+                    <input type="hidden" name="data[news][5][slug]" value="kkn-sampah" data-auto-id>
+                    <div class="cms-field">
+        <label for="f-807a8878f5c3257a11777d8781d3bafe">Judul</label>
+                    <input
+                id="f-807a8878f5c3257a11777d8781d3bafe"
+                type="text"
+                name="data[news][5][title]"
+                value="Mahasiswa KKN Melakukan Sosialisasi Terkait Sampah 2026"
+                maxlength="20000"
+                                required                            >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-118de2ac052d5939ed8961951b20892a">Kategori</label>
+                    <input
+                id="f-118de2ac052d5939ed8961951b20892a"
+                type="text"
+                name="data[news][5][category]"
+                value="UMKM"
+                maxlength="20000"
+                 list="news-categories"                                             >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-5ae3fda22bcc0a4459c0be0b8ac61973">Tanggal publikasi</label>
+                    <input
+                id="f-5ae3fda22bcc0a4459c0be0b8ac61973"
+                type="text"
+                name="data[news][5][date]"
+                value="18 September 2026"
+                maxlength="20000"
+                                                            >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-43766f635650b87d3eea2357a7d391b5">Gambar</label>
+                    <img class="cms-image-preview" src="/Website-Desa-Salam/assets/desa-salam/images/kkn.webp" alt="Pratinjau gambar" data-preview>
+            <select name="data[news][5][image]" id="f-43766f635650b87d3eea2357a7d391b5" data-image-select>
+                                    <option value="admin-avatar.webp" >admin-avatar.webp</option>
+                                    <option value="alam.svg" >alam.svg</option>
+                                    <option value="album-irigasi.webp" >album-irigasi.webp</option>
+                                    <option value="album-kerjabakti.webp" >album-kerjabakti.webp</option>
+                                    <option value="album-musyawarah.webp" >album-musyawarah.webp</option>
+                                    <option value="album-panen.webp" >album-panen.webp</option>
+                                    <option value="album-pasar.webp" >album-pasar.webp</option>
+                                    <option value="album-posyandu.webp" >album-posyandu.webp</option>
+                                    <option value="banner-admin.webp" >banner-admin.webp</option>
+                                    <option value="beras.webp" >beras.webp</option>
+                                    <option value="berita-hero.webp" >berita-hero.webp</option>
+                                    <option value="budaya.webp" >budaya.webp</option>
+                                    <option value="desa-udara.webp" >desa-udara.webp</option>
+                                    <option value="foto-perangkat.svg" >foto-perangkat.svg</option>
+                                    <option value="gunung.webp" >gunung.webp</option>
+                                    <option value="header-avatar.webp" >header-avatar.webp</option>
+                                    <option value="irigasi.webp" >irigasi.webp</option>
+                                    <option value="kabut.webp" >kabut.webp</option>
+                                    <option value="kegiatan-cerita.webp" >kegiatan-cerita.webp</option>
+                                    <option value="kegiatan-hero.webp" >kegiatan-hero.webp</option>
+                                    <option value="kelapa.webp" >kelapa.webp</option>
+                                    <option value="kerajinan.svg" >kerajinan.svg</option>
+                                    <option value="keripik.webp" >keripik.webp</option>
+                                    <option value="kkn.webp" selected>kkn.webp</option>
+                                    <option value="layanan-hero.webp" >layanan-hero.webp</option>
+                                    <option value="logo-magelang.png" >logo-magelang.png</option>
+                                    <option value="mark.svg" >mark.svg</option>
+                                    <option value="mss-beranda.webp" >mss-beranda.webp</option>
+                                    <option value="mss-ikon.webp" >mss-ikon.webp</option>
+                                    <option value="mss-masuk.webp" >mss-masuk.webp</option>
+                                    <option value="musyawarah.webp" >musyawarah.webp</option>
+                                    <option value="panen.webp" >panen.webp</option>
+                                    <option value="pangan.svg" >pangan.svg</option>
+                                    <option value="perikanan.webp" >perikanan.webp</option>
+                                    <option value="pertanian.webp" >pertanian.webp</option>
+                                    <option value="peternakan.webp" >peternakan.webp</option>
+                                    <option value="posyandu.webp" >posyandu.webp</option>
+                                    <option value="sawah-hero.webp" >sawah-hero.webp</option>
+                                    <option value="sawah-jauh.webp" >sawah-jauh.webp</option>
+                                    <option value="sawah.svg" >sawah.svg</option>
+                                    <option value="umkm.webp" >umkm.webp</option>
+                                    <option value="vector-1.svg" >vector-1.svg</option>
+                                    <option value="vector-2.svg" >vector-2.svg</option>
+                                    <option value="vector-3.svg" >vector-3.svg</option>
+                                    <option value="vector.svg" >vector.svg</option>
+                                            </select>
+            </div>
+                    <div class="cms-field">
+        <label for="f-05b448b37260d698a64edff67f1f5fd3">Deskripsi singkat</label>
+                    <textarea id="f-05b448b37260d698a64edff67f1f5fd3" name="data[news][5][text]" rows="3" maxlength="20000">Mahasiswa KKN mengajak masyarakat mengolah sampah menjadi karya bernilai dan memperkenalkan pemasaran melalui marketplace.</textarea>
+            </div>
+                    <div class="cms-field">
+        <label for="f-a0fca39bcf304473a585614da72051e0">Isi artikel</label>
+                    <textarea id="f-a0fca39bcf304473a585614da72051e0" name="data[news][5][body]" rows="3" maxlength="20000">Mahasiswa KKN membuat dan mengajarkan ibu-ibu PKK membuat dompet dari sampah plastik dan menjual kembali ke marketplace. Naskah ini berasal dari contoh desain dan belum merupakan publikasi terverifikasi.</textarea>
+            </div>
+            </div>
+                                            <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus item</button>
+</div>
+                                    </fieldset>
+                    </div>
+
+        
+        <template data-template>
+            <fieldset class="cms-item" data-item>
+                <legend>Item baru</legend>
+                <div class="cms-fields">
+                    <input type="hidden" name="data[news][__NEW_1c14dfe5__][slug]" value="musyawarah-pembangunan" data-auto-id>
+                    <div class="cms-field">
+        <label for="f-ff4545c42cb0d8abb4874f318927a470">Judul</label>
+                    <input
+                id="f-ff4545c42cb0d8abb4874f318927a470"
+                type="text"
+                name="data[news][__NEW_1c14dfe5__][title]"
+                value="Musyawarah Desa Bahas Rencana Pembangunan Jalan Dusun Kalitengah"
+                maxlength="20000"
+                                required                            >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-89f37673f4a56ebe53bb03f823869d48">Kategori</label>
+                    <input
+                id="f-89f37673f4a56ebe53bb03f823869d48"
+                type="text"
+                name="data[news][__NEW_1c14dfe5__][category]"
+                value="Pemerintahan"
+                maxlength="20000"
+                 list="news-categories"                                             >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-3d1198c7e9a1e233df1440c44740fcd3">Tanggal publikasi</label>
+                    <input
+                id="f-3d1198c7e9a1e233df1440c44740fcd3"
+                type="text"
+                name="data[news][__NEW_1c14dfe5__][date]"
+                value="8 September 2026"
+                maxlength="20000"
+                                                            >
+                        </div>
+                    <div class="cms-field">
+        <label for="f-c5755649b51695daafa48f81833b0eea">Gambar</label>
+                    <img class="cms-image-preview" src="/Website-Desa-Salam/assets/desa-salam/images/pertanian.webp" alt="Pratinjau gambar" data-preview>
+            <select name="data[news][__NEW_1c14dfe5__][image]" id="f-c5755649b51695daafa48f81833b0eea" data-image-select>
+                                    <option value="admin-avatar.webp" >admin-avatar.webp</option>
+                                    <option value="alam.svg" >alam.svg</option>
+                                    <option value="album-irigasi.webp" >album-irigasi.webp</option>
+                                    <option value="album-kerjabakti.webp" >album-kerjabakti.webp</option>
+                                    <option value="album-musyawarah.webp" >album-musyawarah.webp</option>
+                                    <option value="album-panen.webp" >album-panen.webp</option>
+                                    <option value="album-pasar.webp" >album-pasar.webp</option>
+                                    <option value="album-posyandu.webp" >album-posyandu.webp</option>
+                                    <option value="banner-admin.webp" >banner-admin.webp</option>
+                                    <option value="beras.webp" >beras.webp</option>
+                                    <option value="berita-hero.webp" >berita-hero.webp</option>
+                                    <option value="budaya.webp" >budaya.webp</option>
+                                    <option value="desa-udara.webp" >desa-udara.webp</option>
+                                    <option value="foto-perangkat.svg" >foto-perangkat.svg</option>
+                                    <option value="gunung.webp" >gunung.webp</option>
+                                    <option value="header-avatar.webp" >header-avatar.webp</option>
+                                    <option value="irigasi.webp" >irigasi.webp</option>
+                                    <option value="kabut.webp" >kabut.webp</option>
+                                    <option value="kegiatan-cerita.webp" >kegiatan-cerita.webp</option>
+                                    <option value="kegiatan-hero.webp" >kegiatan-hero.webp</option>
+                                    <option value="kelapa.webp" >kelapa.webp</option>
+                                    <option value="kerajinan.svg" >kerajinan.svg</option>
+                                    <option value="keripik.webp" >keripik.webp</option>
+                                    <option value="kkn.webp" >kkn.webp</option>
+                                    <option value="layanan-hero.webp" >layanan-hero.webp</option>
+                                    <option value="logo-magelang.png" >logo-magelang.png</option>
+                                    <option value="mark.svg" >mark.svg</option>
+                                    <option value="mss-beranda.webp" >mss-beranda.webp</option>
+                                    <option value="mss-ikon.webp" >mss-ikon.webp</option>
+                                    <option value="mss-masuk.webp" >mss-masuk.webp</option>
+                                    <option value="musyawarah.webp" >musyawarah.webp</option>
+                                    <option value="panen.webp" >panen.webp</option>
+                                    <option value="pangan.svg" >pangan.svg</option>
+                                    <option value="perikanan.webp" >perikanan.webp</option>
+                                    <option value="pertanian.webp" selected>pertanian.webp</option>
+                                    <option value="peternakan.webp" >peternakan.webp</option>
+                                    <option value="posyandu.webp" >posyandu.webp</option>
+                                    <option value="sawah-hero.webp" >sawah-hero.webp</option>
+                                    <option value="sawah-jauh.webp" >sawah-jauh.webp</option>
+                                    <option value="sawah.svg" >sawah.svg</option>
+                                    <option value="umkm.webp" >umkm.webp</option>
+                                    <option value="vector-1.svg" >vector-1.svg</option>
+                                    <option value="vector-2.svg" >vector-2.svg</option>
+                                    <option value="vector-3.svg" >vector-3.svg</option>
+                                    <option value="vector.svg" >vector.svg</option>
+                                            </select>
+            </div>
+                    <div class="cms-field">
+        <label for="f-a2c46585fe8a4a96a5c0d60c812ec69a">Deskripsi singkat</label>
+                    <textarea id="f-a2c46585fe8a4a96a5c0d60c812ec69a" name="data[news][__NEW_1c14dfe5__][text]" rows="3" maxlength="20000">Pemerintah Desa Salam menggelar musyawarah bersama seluruh kepala dusun dan tokoh masyarakat untuk membahas rencana pembangunan jalan penghubung antar-dusun sepanjang 1,8 kilometer.</textarea>
+            </div>
+                    <div class="cms-field">
+        <label for="f-22d04cf49177eba03c8c665cc3052065">Isi artikel</label>
+                    <textarea id="f-22d04cf49177eba03c8c665cc3052065" name="data[news][__NEW_1c14dfe5__][body]" rows="3" maxlength="20000">Musyawarah menjadi ruang untuk menyampaikan aspirasi, menentukan prioritas, dan merencanakan pembangunan desa secara bersama. Artikel ini menampilkan naskah contoh dari desain Figma dan perlu diverifikasi sebelum publikasi resmi.</textarea>
+            </div>
+            </div>
+                                    <div class="cms-item-actions">
+    <button type="button" class="button button-outline" data-move="up">↑ Naik</button>
+    <button type="button" class="button button-outline" data-move="down">↓ Turun</button>
+    <button type="button" class="cms-remove" data-remove>Hapus item</button>
+</div>
+                            </fieldset>
+        </template>
+
+        <input type="hidden" data-empty-list name="data[news]" value="__EMPTY_LIST__" disabled>
+                    <button type="button" class="button button-outline" data-add>+ Buat berita</button>
+            </div>
+        </details>
+            <details class="cms-panel" open>
+            <summary>Gambar halaman</summary>
+            <div class="cms-fields">
+                    <div class="cms-field">
+        <label for="f-242b986c4d1083f33032962486217400">Foto banner berita</label>
+                    <img class="cms-image-preview" src="/Website-Desa-Salam/assets/desa-salam/images/berita-hero.webp" alt="Pratinjau gambar" data-preview>
+            <select name="data[images][image_2]" id="f-242b986c4d1083f33032962486217400" data-image-select>
+                                    <option value="admin-avatar.webp" >admin-avatar.webp</option>
+                                    <option value="alam.svg" >alam.svg</option>
+                                    <option value="album-irigasi.webp" >album-irigasi.webp</option>
+                                    <option value="album-kerjabakti.webp" >album-kerjabakti.webp</option>
+                                    <option value="album-musyawarah.webp" >album-musyawarah.webp</option>
+                                    <option value="album-panen.webp" >album-panen.webp</option>
+                                    <option value="album-pasar.webp" >album-pasar.webp</option>
+                                    <option value="album-posyandu.webp" >album-posyandu.webp</option>
+                                    <option value="banner-admin.webp" >banner-admin.webp</option>
+                                    <option value="beras.webp" >beras.webp</option>
+                                    <option value="berita-hero.webp" selected>berita-hero.webp</option>
+                                    <option value="budaya.webp" >budaya.webp</option>
+                                    <option value="desa-udara.webp" >desa-udara.webp</option>
+                                    <option value="foto-perangkat.svg" >foto-perangkat.svg</option>
+                                    <option value="gunung.webp" >gunung.webp</option>
+                                    <option value="header-avatar.webp" >header-avatar.webp</option>
+                                    <option value="irigasi.webp" >irigasi.webp</option>
+                                    <option value="kabut.webp" >kabut.webp</option>
+                                    <option value="kegiatan-cerita.webp" >kegiatan-cerita.webp</option>
+                                    <option value="kegiatan-hero.webp" >kegiatan-hero.webp</option>
+                                    <option value="kelapa.webp" >kelapa.webp</option>
+                                    <option value="kerajinan.svg" >kerajinan.svg</option>
+                                    <option value="keripik.webp" >keripik.webp</option>
+                                    <option value="kkn.webp" >kkn.webp</option>
+                                    <option value="layanan-hero.webp" >layanan-hero.webp</option>
+                                    <option value="logo-magelang.png" >logo-magelang.png</option>
+                                    <option value="mark.svg" >mark.svg</option>
+                                    <option value="mss-beranda.webp" >mss-beranda.webp</option>
+                                    <option value="mss-ikon.webp" >mss-ikon.webp</option>
+                                    <option value="mss-masuk.webp" >mss-masuk.webp</option>
+                                    <option value="musyawarah.webp" >musyawarah.webp</option>
+                                    <option value="panen.webp" >panen.webp</option>
+                                    <option value="pangan.svg" >pangan.svg</option>
+                                    <option value="perikanan.webp" >perikanan.webp</option>
+                                    <option value="pertanian.webp" >pertanian.webp</option>
+                                    <option value="peternakan.webp" >peternakan.webp</option>
+                                    <option value="posyandu.webp" >posyandu.webp</option>
+                                    <option value="sawah-hero.webp" >sawah-hero.webp</option>
+                                    <option value="sawah-jauh.webp" >sawah-jauh.webp</option>
+                                    <option value="sawah.svg" >sawah.svg</option>
+                                    <option value="umkm.webp" >umkm.webp</option>
+                                    <option value="vector-1.svg" >vector-1.svg</option>
+                                    <option value="vector-2.svg" >vector-2.svg</option>
+                                    <option value="vector-3.svg" >vector-3.svg</option>
+                                    <option value="vector.svg" >vector.svg</option>
+                                            </select>
+            </div>
+            </div>
+        </details>
+    
+    <div class="cms-save">
+        <button type="submit" class="button button-primary">Simpan perubahan</button>
+        <span data-save-status role="status">Belum ada perubahan.</span>
+    </div>
+</form>
+
+
+<section class="cms-panel">
+    <h2>Unggah gambar</h2>
+    <p>JPG, PNG, WebP atau GIF, maksimal 5 MB dan 6000 × 6000 piksel.</p>
+    <form class="cms-upload" data-upload>
+                <label>
+            Pilih gambar
+            <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif" required>
+        </label>
+        <button type="submit" class="button button-primary">Unggah gambar</button>
+        <p role="status" data-upload-status></p>
+    </form>
+    <div class="cms-media" data-media-grid>
+            </div>
+</section>
+
+        </main>
+
+        <footer class="admin-footer">
+            <span>© 2026 Pemerintah Desa Salam</span>
+            <span>Kecamatan Salam, Kabupaten Magelang</span>
+        </footer>
+    </div>
+<div id="pesan-demo" role="status" hidden style="position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:100;width:max-content;max-width:calc(100% - 32px);padding:12px 18px;border-radius:12px;background:#0d4f55;color:#fff;font-weight:600;box-shadow:0 4px 16px #0005">Ini hanya demo, jadi tidak ada yang disimpan.</div>
+</body>
+</html>
